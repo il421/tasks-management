@@ -35,6 +35,7 @@ You’ve been asked to build the **front-end** for a task management application
 - Use **React** with a framework of your choice
 - Architect the app for **scalability and modularity**
 - Create a shareable component library
+- Document your components with Storybook
 - Apply modern **state management** techniques (e.g., Context, Zustand, Redux)
 - Ensure **accessibility**, **responsiveness**, and **performance**
 - Include **unit tests** and E2E tests
