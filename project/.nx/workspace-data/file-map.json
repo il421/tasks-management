@@ -1,0 +1,187 @@
+{
+  "version": "6.0",
+  "nxVersion": "21.4.0",
+  "pathMappings": {},
+  "nxJsonPlugins": [
+    {
+      "name": "@nx/js/typescript",
+      "options": {
+        "typecheck": {
+          "targetName": "typecheck"
+        },
+        "build": {
+          "targetName": "build",
+          "configName": "tsconfig.lib.json",
+          "buildDepsName": "build-deps",
+          "watchDepsName": "watch-deps"
+        }
+      }
+    },
+    {
+      "name": "@nx/eslint/plugin",
+      "options": {
+        "targetName": "lint"
+      }
+    }
+  ],
+  "fileMap": {
+    "nonProjectFiles": [
+      {
+        "file": "tsconfig.json",
+        "hash": "14723184141465282687"
+      },
+      {
+        "file": ".nx/workspace-data/tsconfig-files.hash",
+        "hash": "2699376010909266096"
+      },
+      {
+        "file": ".nx/workspace-data/project-graph.json",
+        "hash": "2089935056588556724"
+      },
+      {
+        "file": ".nx/workspace-data/file-map.json",
+        "hash": "5496483661374038084"
+      },
+      {
+        "file": "package.json",
+        "hash": "543771057690809187"
+      },
+      {
+        "file": "eslint.config.mjs",
+        "hash": "10770449096712831357"
+      },
+      {
+        "file": "README.md",
+        "hash": "17936785837985283984"
+      },
+      {
+        "file": ".nx/workspace-data/source-maps.json",
+        "hash": "6166830881364095903"
+      },
+      {
+        "file": ".nx/workspace-data/tsc-2568428459166798129.hash",
+        "hash": "10608769786047758555"
+      },
+      {
+        "file": "tsconfig.base.json",
+        "hash": "8900268571896142108"
+      },
+      {
+        "file": ".nx/workspace-data/eslint-2654242865465226088.hash",
+        "hash": "18313674895438450475"
+      },
+      {
+        "file": ".nx/workspace-data/d/server-process.json",
+        "hash": "17258346513985106411"
+      },
+      {
+        "file": "node_modules/.package-lock.json",
+        "hash": "6539060207097306076"
+      },
+      {
+        "file": ".prettierignore",
+        "hash": "14688272390704683536"
+      },
+      {
+        "file": "nx.json",
+        "hash": "6455054444879412837"
+      },
+      {
+        "file": "package-lock.json",
+        "hash": "16740030422831694932"
+      },
+      {
+        "file": ".prettierrc",
+        "hash": "633612909638747606"
+      },
+      {
+        "file": ".nx/workspace-data/lockfile.hash",
+        "hash": "1419805901239711639"
+      },
+      {
+        "file": ".editorconfig",
+        "hash": "5443105041930014821"
+      },
+      {
+        "file": ".nx/workspace-data/nx_files.nxt",
+        "hash": "3499184956812995149"
+      },
+      {
+        "file": ".nx/workspace-data/parsed-lock-file.json",
+        "hash": "16405482963476005661"
+      }
+    ],
+    "projectFileMap": {
+      "@project/tasks-json-server": [
+        {
+          "file": "apps/tasks-json-server/eslint.config.mjs",
+          "hash": "2624537849564014525"
+        },
+        {
+          "file": "apps/tasks-json-server/package.json",
+          "hash": "6723587232103912294",
+          "deps": [
+            "npm:json-server"
+          ]
+        },
+        {
+          "file": "apps/tasks-json-server/src/assets/.gitkeep",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "apps/tasks-json-server/src/main.ts",
+          "hash": "1769695778783855813"
+        },
+        {
+          "file": "apps/tasks-json-server/tsconfig.app.json",
+          "hash": "4996190289918445380"
+        },
+        {
+          "file": "apps/tasks-json-server/tsconfig.json",
+          "hash": "6240538891403235665"
+        }
+      ],
+      "@project/task": [
+        {
+          "file": "libs/task/README.md",
+          "hash": "18311313173070936175"
+        },
+        {
+          "file": "libs/task/package.json",
+          "hash": "11008328137945634704",
+          "deps": [
+            "npm:tslib"
+          ]
+        },
+        {
+          "file": "libs/task/src/index.ts",
+          "hash": "8057793369782257284"
+        },
+        {
+          "file": "libs/task/src/lib/task.ts",
+          "hash": "14872063837491347270"
+        },
+        {
+          "file": "libs/task/src/lib/types/type-status.enum.ts",
+          "hash": "11426061532212981932"
+        },
+        {
+          "file": "libs/task/src/lib/types/type.dto.ts",
+          "hash": "3244421341483603138"
+        },
+        {
+          "file": "libs/task/src/lib/types/type.rdo.ts",
+          "hash": "10970936036407169417"
+        },
+        {
+          "file": "libs/task/tsconfig.json",
+          "hash": "15856989918287211863"
+        },
+        {
+          "file": "libs/task/tsconfig.lib.json",
+          "hash": "3009927614265213731"
+        }
+      ]
+    }
+  }
+}
