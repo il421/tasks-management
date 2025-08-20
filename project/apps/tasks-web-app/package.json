@@ -4,5 +4,9 @@
   "private": true,
   "scripts": {
     "start": "vite"
+  },
+  "dependencies": {
+    "@tanstack/react-query": "^5.85.5",
+    "axios": "^1.11.0"
   }
 }

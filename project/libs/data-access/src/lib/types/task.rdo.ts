@@ -1,5 +1,5 @@
-import { TaskStatus } from "./type-status.enum";
-import { TaskPriority } from "./type-priority.enum";
+import { TaskStatus } from "./task-status.enum";
+import { TaskPriority } from "./task-priority.enum";
 
 export interface TaskRdo {
   id: string;

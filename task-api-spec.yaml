@@ -4,7 +4,7 @@ info:
   description: API for managing tasks in a productivity application.
   version: 1.0.0
 servers:
-  - url: http://localhost:5000/api
+  - url: http://localhost:5001/api
     description: Local development server
 
 paths:
@@ -155,4 +155,3 @@ components:
         status:
           type: string
           enum: [pending, in progress, completed]
-          
