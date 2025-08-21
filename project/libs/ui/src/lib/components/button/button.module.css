@@ -1,0 +1,51 @@
+.button {
+  background-color: var(--button-primary);
+  outline: none;
+  border: none;
+  border-radius: 8px;
+  padding: 8px 12px;
+  color: var(--button-primary-text-color);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 16px;
+  transition: background-color 0.3s ease;
+}
+
+.button:hover {
+  background-color: var(--button-primary-light);
+}
+
+.button:active {
+  background-color: var(--button-primary);
+}
+
+.button:disabled {
+  background-color: var(--disabled);
+  cursor: not-allowed;
+}
+
+.linkButton {
+  background-color: transparent;
+  color: var(--button-primary);
+  padding: 0;
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 16px;
+  transition: color 0.3s ease;
+  text-decoration: none;
+}
+
+.linkButton:hover {
+  background-color: transparent;
+  color: var(--button-primary-light);
+}
+
+.linkButton:active {
+  background-color: transparent;
+  color: var(--button-primary);
+}
+
+.linkButton:disabled {
+  background-color: var(--disabled);
+  cursor: not-allowed;
+}

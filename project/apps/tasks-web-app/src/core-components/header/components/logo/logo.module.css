@@ -1,0 +1,10 @@
+.logoWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.title {
+  color: var(--button-secondary);
+  letter-spacing: 2px;
+}

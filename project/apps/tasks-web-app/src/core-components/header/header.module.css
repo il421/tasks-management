@@ -1,0 +1,11 @@
+.header {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  column-gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 16px 32px;
+
+  background: var(--header-background);
+}

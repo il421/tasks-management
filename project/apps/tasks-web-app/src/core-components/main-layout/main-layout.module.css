@@ -1,0 +1,16 @@
+.main {
+  display: flex;
+  flex-direction: column;
+
+  padding: 16px;
+
+  background: var(--main-background);
+  overflow-y: auto;
+}
+
+.mainGrid {
+  display: grid;
+  grid-template-rows: auto 1fr;
+
+  height: 100%;
+}

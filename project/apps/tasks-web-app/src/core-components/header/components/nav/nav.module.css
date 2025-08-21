@@ -1,0 +1,17 @@
+.nav {
+  align-self: start;
+  justify-self: center;
+
+  padding-top: 18px;
+}
+
+.navWrapper {
+  display: inline-flex;
+  gap: 24px;
+}
+
+.navItem, .navItem:hover {
+  font-size: 18px;
+  color: var(--button-secondary);
+  letter-spacing: 1px;
+}

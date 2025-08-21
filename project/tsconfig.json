@@ -10,9 +10,6 @@
       "path": "./apps/tasks-json-server"
     },
     {
-      "path": "./libs/data-access"
-    },
-    {
       "path": "./apps/tasks-web-app-e2e"
     },
     {

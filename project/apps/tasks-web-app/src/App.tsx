@@ -1,13 +1,13 @@
 import { FunctionComponent } from "react";
-import { QueriesProvider } from "./libs/providers/queries-provider/QueriesProvider";
-import { Test } from "./screens/Test";
-import "./global-styles/reset.css";
+import { QueriesProvider } from "./services/providers/queries-provider/QueriesProvider";
+import "./../reset.css";
+import "./../index.css";
+import { RoutingProvider } from "./services/providers/routing-provider/RoutingProvider";
 
 export const App: FunctionComponent = () => {
   return (
     <QueriesProvider>
-      <h1>Ilya the best</h1>
-      <Test />
+      <RoutingProvider />
     </QueriesProvider>
   );
 };
