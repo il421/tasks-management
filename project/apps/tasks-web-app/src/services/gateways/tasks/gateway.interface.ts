@@ -1,7 +1,7 @@
-import { TaskRdo, TaskDto } from "./types";
+import { TaskRdo, TaskDto, TaskArgs } from "./types";
 
 export interface ITasksGateway {
-  search(args: object): Promise<TaskRdo[]>;
+  search(args?: TaskArgs): Promise<TaskRdo[]>;
   get(id: string): Promise<TaskRdo>;
   create(payload: TaskDto): Promise<TaskRdo>;
   update(id: string, payload: TaskDto): Promise<TaskRdo>;

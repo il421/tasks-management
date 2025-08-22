@@ -1,1 +1,1 @@
-import "../src/lib/global-styles/colors.module.css";
+import "../src/lib/global-styles/variables.module.css";

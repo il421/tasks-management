@@ -1,20 +1,31 @@
-import { FunctionComponent, PropsWithChildren } from "react";
+import { FunctionComponent, useMemo } from "react";
 import styles from "./card.module.css";
-
-interface CardProps extends PropsWithChildren {
-  heading: string;
-  description?: string;
-  className?: string;
-}
+import { CardProps } from "./card.types";
 
 export const Card: FunctionComponent<CardProps> = ({
   heading,
   children,
   description,
   className = "",
+  variant,
 }) => {
+  const cardStyles = useMemo(() => {
+    switch (variant) {
+      case "info":
+        return styles.cardInfo;
+      case "success":
+        return styles.cardSuccess;
+      case "warning":
+        return styles.cardWarning;
+      case "danger":
+        return styles.cardDanger;
+      default:
+        return undefined;
+    }
+  }, [variant]);
+
   return (
-    <article className={`${styles.card} ${className}`}>
+    <article className={`${cardStyles} ${className}`}>
       <h3 className={styles.heading}>{heading}</h3>
       <p className={styles.desc}>{description}</p>
       <div className={styles.content}>{children}</div>

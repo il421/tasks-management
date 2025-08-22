@@ -1,27 +1,6 @@
 .taskCard {
   position: relative;
-  border-width: 2px;
-  border-style: solid;
-  width: 100%;
-  max-width: 250px;
-}
-
-.low {
-  composes: taskCard;
-  background-color: var(--card-low);
-  border-color: var(--card-low-border);
-}
-
-.middle {
-  composes: taskCard;
-  background-color: var(--card-medium);
-  border-color: var(--card-medium-border);
-}
-
-.high {
-  composes: taskCard;
-  background-color: var(--card-high);
-  border-color: var(--card-high-border);
+  min-height: 235px;
 }
 
 .buttons {
@@ -38,17 +17,17 @@
 
 .priorityHigh {
   composes: priority;
-  color: var(--card-high-border);
+  color: var(--card-danger-border);
 }
 
 .priorityMedium {
   composes: priority;
-  color: var(--card-medium-border);
+  color: var(--card-warning-border);
 }
 
 .priorityLow {
   composes: priority;
-  color: var(--card-low-border);
+  color: var(--card-success-border);
 }
 
 .dates {
@@ -73,9 +52,8 @@
 
 .closeButton {
   position: absolute;
-  top: 16px;
-  right: 16px;
-  z-index: 1;
+  top: 12px;
+  right: 12px;
   cursor: pointer;
   transition: transform .2s, opacity .2s;
 }
@@ -85,3 +63,10 @@
   transform: scale(1.4);
   transition: transform .2s, opacity .2s;
 }
+
+.closeButton:active {
+  opacity: 1;
+  transform: scale(1);
+  transition: transform .2s, opacity .2s;
+}
+

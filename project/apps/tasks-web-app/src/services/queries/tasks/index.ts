@@ -7,14 +7,14 @@ import {
 import { QueryKeys } from "../queries-keys.enum";
 import { useGateways } from "../../providers/gateways-providers";
 import { AxiosError } from "axios";
-import { TaskDto, TaskRdo } from "../../gateways";
+import { TaskArgs, TaskDto, TaskRdo } from "../../gateways";
 import { TaskModel } from "../../models";
 
 const invalidateAllTasks = (queryClient: QueryClient) => {
   return queryClient.refetchQueries({ queryKey: [QueryKeys.tasks] });
 };
 
-export const useSearchTasks = (args: object) => {
+export const useSearchTasks = (args?: TaskArgs) => {
   const { tasks } = useGateways();
   return useQuery<TaskModel[], AxiosError>({
     queryKey: [QueryKeys.tasks, args],
@@ -42,11 +42,11 @@ export const useCreateTask = () => {
   });
 };
 
-export const useUpdateTask = (id: string) => {
+export const useUpdateTask = () => {
   const { tasks } = useGateways();
   const queryClient = useQueryClient();
-  return useMutation<TaskRdo, AxiosError, TaskDto>({
-    mutationFn: (payload) => tasks.update(id, payload),
+  return useMutation<TaskRdo, AxiosError, { id: string; payload: TaskDto }>({
+    mutationFn: ({ id, payload }) => tasks.update(id, payload),
     onSuccess: () => invalidateAllTasks(queryClient),
   });
 };

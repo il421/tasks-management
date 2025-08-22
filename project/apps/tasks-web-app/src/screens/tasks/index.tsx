@@ -1,5 +1,10 @@
 import { FunctionComponent } from "react";
+import { TasksList } from "../__shared-sub_screens";
 
 export const TasksScreen: FunctionComponent = () => {
-  return <div>TasksScreen</div>;
+  return (
+    <section>
+      <TasksList filter={{}} />
+    </section>
+  );
 };

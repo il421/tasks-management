@@ -9,7 +9,6 @@ export const router = createBrowserRouter([
   {
     path: "/",
     element: <MainLayout />,
-    errorElement: <div />,
     children: [
       {
         index: true,
@@ -22,6 +21,11 @@ export const router = createBrowserRouter([
       {
         path: "tasks",
         element: <TasksScreen />,
+      },
+      {
+        path: "tasks/add",
+        // loader: requireId,
+        element: <div />,
       },
       {
         path: "tasks/edit/:id",

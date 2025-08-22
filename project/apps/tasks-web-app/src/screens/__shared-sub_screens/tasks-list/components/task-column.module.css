@@ -1,0 +1,13 @@
+.title {
+  font-size: 18px;
+  color: var(--default-text);
+  text-align: center;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.wrapper {
+  display: grid;
+  row-gap: 16px;
+  justify-content: center;
+}

@@ -19,6 +19,7 @@ export const Button: FunctionComponent<PropsWithChildren<ButtonProps>> = ({
     if (asLink) {
       return `${styles.button} ${styles.linkButton} ${className}`;
     }
+
     return `${styles.button} ${className};`;
   };
 

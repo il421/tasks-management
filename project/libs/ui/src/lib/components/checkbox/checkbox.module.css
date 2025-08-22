@@ -1,0 +1,51 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+}
+
+.input {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.buttonLike {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 2px solid var(--button-primary);
+
+  font-size: 16px;
+  line-height: 16px;
+  font-weight: 500;
+
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  background-color: transparent;
+  color: var(--button-primary);
+}
+
+.input:checked + .buttonLike {
+  background-color: var(--button-primary);
+  color: var(--button-primary-text-color);
+  border-color: var(--button-primary);
+}
+
+.buttonLike:hover {
+  background-color: var(--button-primary-light);
+  color: var(--button-primary-text-color);
+}
+
+.input:disabled + .buttonLike {
+  background-color: var(--disabled);
+  border-color: var(--disabled);
+  color: white;
+  cursor: not-allowed;
+  opacity: 0.7;
+}

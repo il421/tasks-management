@@ -17,12 +17,29 @@
   --disabled: #b1afad;
   --dark-mode-icon: #d4caa3;
   --light-mode-icon: #e5e546;
-  --card-low: #e6f4ea;
-  --card-medium: #fff4e5;
-  --card-high: #fdecea;
-  --card-low-border: #6bbf8e;
-  --card-medium-border: #e0a64b;
-  --card-high-border: #d46a6a;
+  --card-success: #e6f4ea;
+  --card-warning: #fff4e5;
+  --card-danger: #fdecea;
+  --card-success-border: #6bbf8e;
+  --card-warning-border: #e0a64b;
+  --card-danger-border: #d46a6a;
+
+  --breakpoint-xs-min: 0px;
+  --breakpoint-xs-max: 575px;
+
+  --breakpoint-sm-min: 576px;
+  --breakpoint-sm-max: 767px;
+
+  --breakpoint-md-min: 768px;
+  --breakpoint-md-max: 991px;
+
+  --breakpoint-lg-min: 992px;
+  --breakpoint-lg-max: 1199px;
+
+  --breakpoint-xl-min: 1200px;
+  --breakpoint-xl-max: 1399px;
+
+  --breakpoint-xxl-min: 1400px;
 }
 
 .darkTheme {
@@ -41,12 +58,12 @@
   --disabled: #b1afad;
   --dark-mode-icon: #d4caa3;
   --light-mode-icon: #e5e546;
-  --card-low: #1f3a29;
-  --card-medium: #3a2f1f;
-  --card-high: #3a1f1f;
-  --card-low-border: #4caf7a;
-  --card-medium-border: #d38b3a;
-  --card-high-border: #c25555;
+  --card-success: #1f3a29;
+  --card-warning: #3a2f1f;
+  --card-danger: #3a1f1f;
+  --card-success-border: #4caf7a;
+  --card-warning-border: #d38b3a;
+  --card-danger-border: #c25555;
 }
 
 .themeProvider {

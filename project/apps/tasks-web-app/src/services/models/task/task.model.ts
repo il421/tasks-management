@@ -1,7 +1,7 @@
-import { TaskPriority, TaskRdo, TaskStatus } from "../../gateways";
+import { TaskDto, TaskPriority, TaskRdo, TaskStatus } from "../../gateways";
 
 export class TaskModel {
-  constructor(private dto: TaskRdo) {}
+  constructor(public dto: TaskRdo) {}
   readonly COMPLETED_TEXT = "Completed";
   readonly ASSIGNED_TEXT = "Assigned";
   readonly UNASSIGNED_TEXT = "Unassigned";
@@ -79,4 +79,19 @@ export class TaskModel {
     if (this.isLowPriority) return this.LOW_PRIORITY_TEXT;
     return undefined;
   }
+
+  get priorityCardVariant() {
+    if (this.isHighPriority) return "danger";
+    if (this.isMediumPriority) return "warning";
+    if (this.isLowPriority) return "success";
+    return undefined;
+  }
+
+  public mapUpdateDto = (update: Partial<TaskDto>): TaskDto => {
+    return { ...this.dto, ...update };
+  };
+
+  public mapUpdateStatusDto = (status: TaskStatus): TaskDto => {
+    return this.mapUpdateDto({ status });
+  };
 }

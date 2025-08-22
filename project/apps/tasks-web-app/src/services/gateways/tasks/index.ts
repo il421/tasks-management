@@ -1,11 +1,15 @@
 import { ITasksGateway } from "./gateway.interface";
-import { TaskDto, TaskRdo } from "./types";
+import { TaskArgs, TaskDto, TaskRdo } from "./types";
 import { AxiosInstance } from "axios";
 
 export class TasksGateway implements ITasksGateway {
   constructor(private api: AxiosInstance) {}
-  public search = async (): Promise<TaskRdo[]> => {
-    const res = await this.api.get<TaskRdo[]>("tasks");
+  public search = async (args?: TaskArgs): Promise<TaskRdo[]> => {
+    const { dueDate: _dueDate, status, priority } = args ?? {};
+    const dueDate = _dueDate ? { dueDate_lte: _dueDate } : undefined;
+    const res = await this.api.get<TaskRdo[]>("tasks", {
+      params: { status, priority, ...dueDate },
+    });
     return res.data;
   };
 

@@ -46,6 +46,7 @@
 }
 
 .linkButton:disabled {
-  background-color: var(--disabled);
+  background-color: transparent;
+  color: var(--disabled);
   cursor: not-allowed;
 }

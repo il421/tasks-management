@@ -9,6 +9,7 @@
     "emitDeclarationOnly": true,
     "forceConsistentCasingInFileNames": true,
     "types": ["node", "vite/client"],
+    "lib": ["DOM"],
     "moduleResolution": "node"
   },
   "include": ["src/**/*.ts","src/**/*.tsx", "src/**/*.d.ts"],

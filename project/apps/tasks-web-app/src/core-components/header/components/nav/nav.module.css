@@ -1,8 +1,6 @@
 .nav {
-  align-self: start;
+  align-self: center;
   justify-self: center;
-
-  padding-top: 18px;
 }
 
 .navWrapper {

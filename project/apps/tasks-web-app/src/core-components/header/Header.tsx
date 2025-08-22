@@ -10,6 +10,7 @@ export const Header: FunctionComponent = () => {
       <Logo />
       <Nav />
       <DarkModeSwitch />
+      <h1 className={styles.title}>TASKS MANAGEMENT</h1>
     </header>
   );
 };

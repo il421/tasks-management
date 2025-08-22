@@ -4,7 +4,7 @@
       "id": "1",
       "title": "Sample Task 1",
       "description": "This is the first sample task.",
-      "dueDate": "2025-08-31",
+      "dueDate": "2025-08-21",
       "priority": "medium",
       "status": "pending",
       "createdAt": "2025-08-01T10:00:00Z",

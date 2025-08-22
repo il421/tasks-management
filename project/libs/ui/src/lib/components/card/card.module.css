@@ -4,10 +4,35 @@
   row-gap: 4px;
   padding: 32px;
   max-width: 320px;
-  background: var(--card-background);
   border-radius: 8px;
-  border: none;
+  border: 2px;
+  border-style: solid;
 }
+
+.cardInfo {
+  composes: card;
+  background: var(--card-background);
+  border-color: var(--card-background);
+}
+
+.cardSuccess {
+  composes: card;
+  background: var(--card-success);
+  border-color: var(--card-success-border);
+}
+
+.cardWarning {
+  composes: card;
+  background: var(--card-warning);
+  border-color: var(--card-warning-border);
+}
+
+.cardDanger {
+  composes: card;
+  background: var(--card-danger);
+  border-color: var(--card-danger-border);
+}
+
 
 .heading {
   font-size: 18px;
@@ -22,5 +47,9 @@
 }
 
 .content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
   margin-top: 16px;
 }
