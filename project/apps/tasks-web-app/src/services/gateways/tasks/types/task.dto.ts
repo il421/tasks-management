@@ -5,7 +5,8 @@ import { TaskPriority } from "./task-priority.enum";
 export interface TaskDto
   extends Omit<TaskRdo, "id" | "createdAt" | "updatedAt"> {}
 
-export interface TaskArgs extends Partial<Pick<TaskDto, "dueDate">> {
+export interface TaskArgs {
   status?: TaskStatus[];
   priority?: TaskPriority[];
+  dueDate?: string;
 }

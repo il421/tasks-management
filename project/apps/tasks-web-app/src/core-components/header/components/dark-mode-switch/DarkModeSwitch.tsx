@@ -1,5 +1,5 @@
 import { Toggle } from "@project/ui";
-import { useCoreStore } from "../../../../stores/useCoreStore";
+import { useCoreStore } from "../../../../stores/use-core-store";
 import { FunctionComponent } from "react";
 import styles from "./dark-mode-switch.module.css";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";

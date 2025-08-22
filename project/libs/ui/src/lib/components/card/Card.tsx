@@ -8,6 +8,7 @@ export const Card: FunctionComponent<CardProps> = ({
   description,
   className = "",
   variant,
+  onClick,
 }) => {
   const cardStyles = useMemo(() => {
     switch (variant) {
@@ -25,9 +26,9 @@ export const Card: FunctionComponent<CardProps> = ({
   }, [variant]);
 
   return (
-    <article className={`${cardStyles} ${className}`}>
-      <h3 className={styles.heading}>{heading}</h3>
-      <p className={styles.desc}>{description}</p>
+    <article className={`${cardStyles} ${className}`} onClick={onClick}>
+      {heading && <h3 className={styles.heading}>{heading}</h3>}
+      {description && <p className={styles.desc}>{description}</p>}
       <div className={styles.content}>{children}</div>
     </article>
   );

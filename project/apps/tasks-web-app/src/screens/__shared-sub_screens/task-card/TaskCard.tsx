@@ -1,8 +1,7 @@
 import { FunctionComponent, useMemo } from "react";
 import { Card } from "@project/ui";
 import styles from "./task-card.module.css";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClose } from "@fortawesome/free-solid-svg-icons";
+
 import { useNavigate } from "react-router-dom";
 import { TaskModel } from "../../../services/models";
 import { TaskPriority, TaskStatus } from "../../../services/gateways";
@@ -12,6 +11,7 @@ import {
   EditButton,
 } from "../../../ui-components/buttons";
 import { useTasksListContext } from "../tasks-list/hooks";
+import { TaskDeleteButton } from "./components/TaskDeleteButton";
 
 interface TaskCardProps {
   task: TaskModel;
@@ -48,13 +48,11 @@ export const TaskCard: FunctionComponent<TaskCardProps> = ({ task }) => {
       variant={priorityCardVariant}
       className={styles.taskCard}
     >
-      <FontAwesomeIcon
-        icon={faClose}
-        className={`${styles.closeButton} ${priorityClassName}`}
-        onClick={() => {
-          deleteTask(id);
-        }}
+      <TaskDeleteButton
+        priorityClassName={priorityClassName}
+        onClick={() => deleteTask(id)}
       />
+
       <span className={priorityClassName}>{priorityText}</span>
       <div className={styles.dates}>
         <span className={styles.dateLabel}>Due</span>

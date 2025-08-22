@@ -9,6 +9,12 @@
   overflow-y: auto;
 }
 
+.wrapper {
+  flex: 1;
+  max-width: 1300px;
+  width: 100%;
+}
+
 .mainGrid {
   display: grid;
   grid-template-rows: auto 1fr;

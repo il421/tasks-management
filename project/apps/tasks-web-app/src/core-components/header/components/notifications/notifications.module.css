@@ -1,0 +1,39 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: fixed;
+  right: 30px;
+  top: 8px;
+  z-index: 1000001
+}
+
+.notification {
+  padding: 8px 12px;
+  display: flex;
+  cursor: pointer;
+  max-width: 250px;
+  word-break: break-word;
+}
+
+.notification div {
+  margin: 0;
+}
+
+.notificationWrapper {
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  justify-content: space-between;
+  gap: 4px;
+}
+
+.error {
+  composes: notificationWrapper;
+  color: var(--card-danger-border);
+}
+
+.success {
+  composes: notificationWrapper;
+  color: var(--card-success-border);
+}

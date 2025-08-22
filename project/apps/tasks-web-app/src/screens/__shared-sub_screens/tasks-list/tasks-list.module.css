@@ -3,7 +3,6 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   column-gap: 16px;
   align-items: baseline;
-  max-width: 1300px;
 }
 
 
