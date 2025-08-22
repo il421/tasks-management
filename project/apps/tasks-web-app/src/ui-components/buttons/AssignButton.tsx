@@ -3,15 +3,14 @@ import { Button, ButtonProps } from "@project/ui";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faUserCheck } from "@fortawesome/free-solid-svg-icons";
 
-interface AssignButtonProps
-  extends Pick<ButtonProps, "onClick" | "className"> {}
+interface AssignButtonProps extends Pick<ButtonProps, "onClick" | "variant"> {}
 
 export const AssignButton: FunctionComponent<AssignButtonProps> = ({
   onClick,
-  className,
+  variant,
 }) => {
   return (
-    <Button onClick={onClick} className={className}>
+    <Button onClick={onClick} variant={variant}>
       <FontAwesomeIcon icon={faUserCheck} />
       <span>Assign</span>
     </Button>

@@ -1,4 +1,3 @@
-// Button.stories.tsx
 import type { Meta, StoryObj } from "@storybook/react";
 import { Button } from "./Button";
 
@@ -7,9 +6,12 @@ const meta: Meta<typeof Button> = {
   component: Button,
   argTypes: {
     children: { control: "text" },
-    disabled: { control: "boolean" },
+    variant: {
+      control: "select",
+      options: ["primary", "success", "warning", "danger"],
+    },
     asLink: { control: "boolean" },
-    onClick: { action: "clicked" },
+    disabled: { control: "boolean" },
   },
 };
 
@@ -20,35 +22,44 @@ type Story = StoryObj<typeof Button>;
 export const Default: Story = {
   args: {
     children: "Click me",
-    disabled: false,
+    variant: "primary",
     asLink: false,
+    disabled: false,
   },
 };
 
-// Showcase all states
-export const AllStates: Story = {
+// Showcase all variants
+export const AllVariants: Story = {
   render: () => (
-    <div style={{ display: "grid", gap: "1rem", width: "200px" }}>
+    <div style={{ display: "grid", gap: "1rem", maxWidth: "700px" }}>
       <div>
-        <p>Default</p>
-        <Button>Default</Button>
+        <p>Normal Buttons</p>
+        <div style={{ display: "flex", gap: 8 }}>
+          <Button variant="primary">Primary</Button>
+          <Button variant="success">Success</Button>
+          <Button variant="warning">Warning</Button>
+          <Button variant="danger">Danger</Button>
+        </div>
       </div>
+
       <div>
-        <p>Hover / Active (try interact)</p>
-        <Button>Hover Me</Button>
+        <p>Disabled Buttons</p>
+        <Button variant="primary" disabled>
+          Primary Disabled
+        </Button>
       </div>
+
       <div>
-        <p>Disabled</p>
-        <Button disabled>Disabled</Button>
+        <p>As Link Buttons</p>
+        <Button variant="primary" asLink>
+          Primary Link
+        </Button>
       </div>
+
       <div>
-        <p>As Link</p>
-        <Button asLink>As Link</Button>
-      </div>
-      <div>
-        <p>As Link Disabled</p>
-        <Button asLink disabled>
-          Link Disabled
+        <p>Disabled As Link Buttons</p>
+        <Button variant="primary" asLink disabled>
+          Primary Link Disabled
         </Button>
       </div>
     </div>

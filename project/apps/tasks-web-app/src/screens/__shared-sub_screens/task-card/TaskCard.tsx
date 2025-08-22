@@ -65,16 +65,21 @@ export const TaskCard: FunctionComponent<TaskCardProps> = ({ task }) => {
 
       <div className={styles.buttons}>
         {!isCompleted && (
-          <EditButton onClick={() => navigate(`../tasks/edit/${id}`)} />
+          <EditButton
+            onClick={() => navigate(`../tasks/edit/${id}`)}
+            variant={priorityCardVariant}
+          />
         )}
         {isUnassigned && (
           <AssignButton
             onClick={() => updateTaskStatus(TaskStatus.InProgress, task)}
+            variant={priorityCardVariant}
           />
         )}
         {isInProgress && (
           <CompleteButton
             onClick={() => updateTaskStatus(TaskStatus.Completed, task)}
+            variant={priorityCardVariant}
           />
         )}
       </div>

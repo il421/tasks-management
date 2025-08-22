@@ -3,13 +3,15 @@ import { Button, ButtonProps } from "@project/ui";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck } from "@fortawesome/free-solid-svg-icons";
 
-interface CompleteButtonProps extends Pick<ButtonProps, "onClick"> {}
+interface CompleteButtonProps
+  extends Pick<ButtonProps, "onClick" | "variant"> {}
 
 export const CompleteButton: FunctionComponent<CompleteButtonProps> = ({
   onClick,
+  variant,
 }) => {
   return (
-    <Button onClick={onClick}>
+    <Button onClick={onClick} variant={variant}>
       <FontAwesomeIcon icon={faCheck} />
       <span>Complete</span>
     </Button>

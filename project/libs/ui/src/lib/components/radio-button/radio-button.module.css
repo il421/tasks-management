@@ -1,0 +1,74 @@
+.wrapper {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  position: relative;
+}
+
+/* Hide native */
+.radio {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Outer circle */
+.circle {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--button-primary);
+  background-color: transparent;
+  transition: all 0.3s ease;
+  position: relative;
+  cursor: pointer;
+}
+
+/* Inner dot when checked */
+.radio:checked + .circle {
+  background-color: var(--button-primary);
+  border-color: var(--button-primary);
+}
+
+.radio:checked + .circle::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--button-primary-text-color);
+}
+
+/* Hover */
+.circle:hover {
+  border-color: var(--button-primary-light);
+}
+
+/* Focus ring */
+.radio:focus-visible + .circle {
+  box-shadow: 0 0 0 3px rgba(3, 124, 192, 0.2);
+}
+
+/* Disabled */
+.radio:disabled + .circle {
+  background-color: var(--disabled);
+  border-color: var(--disabled);
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.radio:disabled ~ .text {
+  color: var(--disabled);
+  cursor: not-allowed;
+}
+
+/* Label text */
+.text {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--default-text);
+  user-select: none;
+}

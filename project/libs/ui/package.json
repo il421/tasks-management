@@ -17,5 +17,8 @@
   },
   "scripts": {
     "storybook": "storybook dev -p 6006"
+  },
+  "dependencies": {
+    "react-datepicker": "^8.7.0"
   }
 }

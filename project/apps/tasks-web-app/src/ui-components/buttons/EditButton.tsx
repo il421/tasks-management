@@ -3,11 +3,14 @@ import { Button, ButtonProps } from "@project/ui";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEdit } from "@fortawesome/free-solid-svg-icons";
 
-interface EditButtonProps extends Pick<ButtonProps, "onClick"> {}
+interface EditButtonProps extends Pick<ButtonProps, "onClick" | "variant"> {}
 
-export const EditButton: FunctionComponent<EditButtonProps> = ({ onClick }) => {
+export const EditButton: FunctionComponent<EditButtonProps> = ({
+  onClick,
+  variant,
+}) => {
   return (
-    <Button onClick={onClick}>
+    <Button onClick={onClick} variant={variant}>
       <FontAwesomeIcon icon={faEdit} />
       <span>Edit</span>
     </Button>
