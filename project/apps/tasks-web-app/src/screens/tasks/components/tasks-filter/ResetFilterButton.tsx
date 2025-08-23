@@ -9,8 +9,6 @@ export const ResetFilterButton: FunctionComponent = () => {
     actions: { reset },
   } = useFormContext();
 
-  console.log(state.initialValues);
-  console.log(state.values);
   return (
     <Button className={styles.reset} disabled={!state.dirty} onClick={reset}>
       RESET

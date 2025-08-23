@@ -22,7 +22,8 @@ export const CheckboxGroupField: FunctionComponent<CheckboxFieldProps> = ({
       name={name}
       values={currentValues}
       onChange={(newValues) => {
-        actions.setValue(name, newValues);
+        const value = props.asRadio ? newValues[0] : newValues;
+        actions.setValue(name, value);
       }}
     />
   );

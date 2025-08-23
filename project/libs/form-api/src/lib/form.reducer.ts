@@ -49,6 +49,17 @@ export const formReducer = <FormValues extends Record<string, any>>(
         fields: newFields,
       };
 
+    case FormActionsTypes.SetErrors:
+      const prevFields = Array.from(Object.entries(state.fields));
+      const errors = Array.from(Object.entries(action.payload));
+
+      const fields = errors.reduce((acc, field) => {
+        const key = field[0];
+        return { ...acc, [key]: { ...acc[key], error: action.payload[key] } };
+      }, prevFields as FormContextState<FormValues>["fields"]);
+
+      return { ...state, fields };
+
     default:
       return state;
   }

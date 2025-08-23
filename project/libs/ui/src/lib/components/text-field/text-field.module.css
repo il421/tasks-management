@@ -25,7 +25,7 @@
 
 .input:focus {
   border-color: var(--button-primary);
-  box-shadow: 0 0 0 2px rgba(3, 124, 192, 0.2);
+  box-shadow: 0 0 0 1px var(--button-primary);
 }
 
 .input:disabled {

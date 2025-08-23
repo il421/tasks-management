@@ -3,13 +3,15 @@ import { forwardRef, FunctionComponent } from "react";
 import { Button, ButtonProps } from "../button";
 import "react-datepicker/dist/react-datepicker.css";
 import styles from "./date-picker.module.css";
-import commonStyles from "../../common-styles/require-label.module.css";
+import requireStyles from "../../common-styles/require-label.module.css";
+import errorStyles from "../../common-styles/error.module.css";
 
 export interface DatePickerProps {
   selectedDate: Date | undefined;
   setSelectedDate: (date: Date | undefined) => void;
   label?: string;
   required?: boolean;
+  error?: string | null;
 }
 
 const DATE_PLACEHOLDER = "__/__/____";
@@ -19,9 +21,10 @@ export const DatePicker: FunctionComponent<DatePickerProps> = ({
   setSelectedDate,
   label,
   required,
+  error,
 }) => {
   const labelStyles = required
-    ? `${styles.label} ${commonStyles.required}`
+    ? `${styles.label} ${requireStyles.required}`
     : styles.label;
 
   const ExampleCustomInput = forwardRef<typeof Button, ButtonProps>(
@@ -32,6 +35,7 @@ export const DatePicker: FunctionComponent<DatePickerProps> = ({
           <Button onClick={onClick} className={styles.dataPicker} type="button">
             {value || DATE_PLACEHOLDER}
           </Button>
+          {error && <span className={errorStyles.error}>{error}</span>}
         </div>
       );
     }

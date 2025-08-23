@@ -4,7 +4,7 @@ import { useFormContext } from "@project/form-api";
 import { DateTime } from "luxon";
 
 interface DatePickerFieldProps
-  extends Omit<DatePickerProps, "setSelectedDate" | "selectedDate"> {
+  extends Omit<DatePickerProps, "setSelectedDate" | "selectedDate" | "error"> {
   name: string;
 }
 export const DatePickerField: FunctionComponent<DatePickerFieldProps> = ({
@@ -16,12 +16,14 @@ export const DatePickerField: FunctionComponent<DatePickerFieldProps> = ({
   const value = useMemo(() => {
     return state.values[name];
   }, [state, name]);
+  const error = state.fields[name]?.error;
 
   return (
     <DatePicker
       label={label}
       required={required}
       selectedDate={value}
+      error={error}
       setSelectedDate={(date) => {
         actions.setValue(
           name,

@@ -19,11 +19,14 @@ export const TextField: FunctionComponent<TextFieldProps> = ({
 }) => {
   const { state, actions } = useFormContext();
   const value = state.values[name];
+  const error = state.fields[name]?.error;
+
   return (
     <UiTextField
       {...rest}
-      value={value}
+      value={value ?? ""}
       name={name}
+      error={error}
       onChange={(event) => {
         const newValue = event.target.value;
         actions.setValue(name, newValue);

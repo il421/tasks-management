@@ -5,7 +5,6 @@ export interface FormContextState<FormValues extends Record<string, any>> {
   isSubmitting: boolean;
   isFailedSubmit: boolean;
   dirty: boolean;
-  invalid: boolean;
 }
 
 export interface FormContextActions<FormValues extends Record<string, any>> {
@@ -13,6 +12,7 @@ export interface FormContextActions<FormValues extends Record<string, any>> {
   reset: () => void;
   submitting: (value: boolean) => void;
   failed: (value: boolean) => void;
+  setErrors: (errors: Partial<Record<keyof FormValues, string | null>>) => void;
 }
 
 export interface ITasksFormContext<FormValues extends Record<string, any>> {
@@ -25,11 +25,12 @@ export enum FormActionsTypes {
   Reset = "RESET",
   Submitting = "SUBMITTING",
   Failed = "FAILED",
+  SetErrors = "SET_ERRORS",
 }
 
 type FormFieldState = {
   dirty?: boolean;
-  error?: string;
+  error?: string | null;
 };
 
 export type SetFormValueAction<FormValues extends Record<string, any>> = {
@@ -55,8 +56,14 @@ export type FailedSubmittingFormAction = {
   payload: boolean;
 };
 
+export type SetErrorsFormAction<FormValues extends Record<string, any>> = {
+  type: FormActionsTypes.SetErrors;
+  payload: Partial<Record<keyof FormValues, string | null>>;
+};
+
 export type FormActions<FormValues extends Record<string, any>> =
   | SetFormValueAction<FormValues>
   | ResetFormAction
   | FailedSubmittingFormAction
-  | SubmittingFormAction;
+  | SubmittingFormAction
+  | SetErrorsFormAction<FormValues>;

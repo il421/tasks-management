@@ -5,6 +5,7 @@ import {
   SetFormValueAction,
   SubmittingFormAction,
   FailedSubmittingFormAction,
+  SetErrorsFormAction,
 } from "./form.types";
 
 export const setFormValue =
@@ -15,6 +16,17 @@ export const setFormValue =
     dispatch({
       type: FormActionsTypes.SetValue,
       payload: { field, value },
+    });
+  };
+
+export const setErrors =
+  <FormValues extends object>(
+    dispatch: Dispatch<SetErrorsFormAction<FormValues>>
+  ) =>
+  (errors: Partial<Record<keyof FormValues, string | null>>) => {
+    dispatch({
+      type: FormActionsTypes.SetErrors,
+      payload: errors,
     });
   };
 
