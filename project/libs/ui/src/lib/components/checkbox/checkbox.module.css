@@ -1,51 +1,87 @@
 .wrapper {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   cursor: pointer;
-  position: relative;
 }
 
-.input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
+.checkbox {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
 
-.buttonLike {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
 
-  padding: 8px 16px;
-  border-radius: 8px;
   border: 2px solid var(--button-primary);
-
-  font-size: 16px;
-  line-height: 16px;
-  font-weight: 500;
-
-  cursor: pointer;
-  transition: all 0.3s ease;
-
   background-color: transparent;
-  color: var(--button-primary);
+
+  display: inline-block;
+  position: relative;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+  cursor: pointer;
 }
 
-.input:checked + .buttonLike {
+.checkbox:hover {
+  border-color: var(--button-primary-light);
+}
+
+.checkbox:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(3, 124, 192, 0.2);
+}
+
+.checkbox:checked {
   background-color: var(--button-primary);
-  color: var(--button-primary-text-color);
   border-color: var(--button-primary);
 }
 
-.buttonLike:hover {
-  background-color: var(--button-primary-light);
-  color: var(--button-primary-text-color);
+.checkbox:checked::after {
+  content: "";
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--button-primary-text-color);
 }
 
-.input:disabled + .buttonLike {
+.checkbox[data-indeterminate="true"]::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 10px;
+  height: 2px;
+  border-radius: 1px;
+  transform: translate(-50%, -50%);
+  background-color: var(--button-primary);
+}
+
+.checkbox[data-indeterminate="true"]:hover {
+  border-color: var(--button-primary-light);
+}
+
+.checkbox:active {
+  box-shadow: 0 0 0 3px rgba(3, 124, 192, 0.08);
+}
+
+.checkbox:disabled {
   background-color: var(--disabled);
   border-color: var(--disabled);
-  color: white;
   cursor: not-allowed;
   opacity: 0.7;
+}
+
+.text {
+  font-size: 14px;
+  line-height: 18px;
+  color: var(--default-text);
+  user-select: none;
 }

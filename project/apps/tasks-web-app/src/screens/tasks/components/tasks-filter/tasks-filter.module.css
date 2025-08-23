@@ -1,0 +1,9 @@
+.filter {
+  flex-grow: 1;
+  display:grid;
+  grid-template-columns: 300px 1fr;
+}
+
+.fields {
+  border-right: 1px solid var(--button-primary-light);
+}

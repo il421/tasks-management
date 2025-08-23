@@ -1,4 +1,4 @@
-import { PropsWithChildren, useReducer } from "react";
+import { useReducer } from "react";
 import { FormContext } from "./form.context";
 import { formReducer } from "./form.reducer";
 import { formDefaultState } from "./form.constants";
@@ -8,12 +8,14 @@ import {
   submittingFailedForm,
   submittingForm,
 } from "./form.actions";
+import { FormContextState } from "./form.types";
 
-interface FormContextProviderProps<FormValues extends object>
-  extends PropsWithChildren {
+interface FormContextProviderProps<FormValues extends object> {
   initialValues: FormValues;
   onSubmit?: (values: FormValues) => Promise<void>;
+  children: (state: FormContextState<FormValues>) => React.ReactNode;
 }
+
 export const FormContextProvider = <FormValues extends object>(
   props: FormContextProviderProps<FormValues>
 ) => {
@@ -37,7 +39,7 @@ export const FormContextProvider = <FormValues extends object>(
         },
       }}
     >
-      {children}
+      {children(state)}
     </FormContext.Provider>
   );
 };

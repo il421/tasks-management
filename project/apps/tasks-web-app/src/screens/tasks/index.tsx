@@ -5,7 +5,7 @@ import styles from "./tasks.module.css";
 
 export const TasksScreen: FunctionComponent = () => {
   return (
-    <section>
+    <section className={styles.section}>
       <h2 className={styles.title}>All tasks</h2>
       <TasksFilter>{(filter) => <TasksList filter={filter} />}</TasksFilter>
     </section>

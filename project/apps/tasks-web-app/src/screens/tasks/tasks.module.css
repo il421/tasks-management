@@ -8,3 +8,9 @@
   letter-spacing: 1px;
   text-align: center;
 }
+
+.section {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}

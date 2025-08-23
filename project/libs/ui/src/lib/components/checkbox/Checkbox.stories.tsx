@@ -7,7 +7,9 @@ const meta: Meta<typeof Checkbox> = {
   component: Checkbox,
   argTypes: {
     label: { control: "text" },
+    checked: { control: "boolean" },
     disabled: { control: "boolean" },
+    indeterminate: { control: "boolean" },
     onChange: { action: "changed" },
   },
 };
@@ -15,14 +17,17 @@ const meta: Meta<typeof Checkbox> = {
 export default meta;
 type Story = StoryObj<typeof Checkbox>;
 
-// Default story with controls
+// Default interactive story
 export const Default: Story = {
   args: {
-    label: "Option A",
+    label: "Subscribe",
+    checked: false,
     disabled: false,
+    indeterminate: false,
   },
   render: (args) => {
-    const [checked, setChecked] = useState(false);
+    const [checked, setChecked] = useState(args.checked ?? false);
+
     return (
       <Checkbox
         {...args}
@@ -37,28 +42,37 @@ export const Default: Story = {
 export const AllStates: Story = {
   render: () => {
     const [dynamic, setDynamic] = useState(false);
+
     return (
-      <div
-        style={{
-          display: "grid",
-          gap: "1rem",
-          gridTemplateColumns: "repeat(auto-fit, minmax(120px, 1fr))",
-        }}
-      >
-        <Checkbox label="Unchecked" checked={false} onChange={() => {}} />
-        <Checkbox label="Checked" checked={true} onChange={() => {}} />
-        <Checkbox label="Disabled" disabled onChange={() => {}} />
-        <Checkbox
-          label="Disabled Checked"
-          checked
-          disabled
-          onChange={() => {}}
-        />
-        <Checkbox
-          label="Interactive"
-          checked={dynamic}
-          onChange={(e) => setDynamic(e.target.checked)}
-        />
+      <div style={{ display: "grid", gap: "1rem" }}>
+        <div>
+          <p>Unchecked</p>
+          <Checkbox checked={false} label="Unchecked" onChange={() => {}} />
+        </div>
+        <div>
+          <p>Checked</p>
+          <Checkbox checked={true} label="Checked" onChange={() => {}} />
+        </div>
+        <div>
+          <p>Indeterminate</p>
+          <Checkbox indeterminate label="Indeterminate" onChange={() => {}} />
+        </div>
+        <div>
+          <p>Disabled (unchecked)</p>
+          <Checkbox checked={false} disabled label="Disabled" />
+        </div>
+        <div>
+          <p>Disabled (checked)</p>
+          <Checkbox checked={true} disabled label="Disabled" />
+        </div>
+        <div>
+          <p>Interactive (click me)</p>
+          <Checkbox
+            checked={dynamic}
+            label="Interactive"
+            onChange={(e) => setDynamic(e.target.checked)}
+          />
+        </div>
       </div>
     );
   },
