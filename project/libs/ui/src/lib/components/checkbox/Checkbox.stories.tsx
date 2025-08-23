@@ -25,8 +25,8 @@ export const Default: Story = {
     disabled: false,
     indeterminate: false,
   },
-  render: (args) => {
-    const [checked, setChecked] = useState(args.checked ?? false);
+  render: (args: any) => {
+    const [checked, setChecked] = useState(args?.checked ?? false);
 
     return (
       <Checkbox

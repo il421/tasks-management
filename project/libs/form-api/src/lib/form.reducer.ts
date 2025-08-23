@@ -1,6 +1,7 @@
 import { FormActionsTypes, FormContextState } from "./form.types";
 import { FormActions } from "./form.types";
 import { formDefaultState } from "./form.constants";
+import { getIsFieldDirty } from "./form.utils";
 
 export const formReducer = <FormValues extends Record<string, any>>(
   state: FormContextState<FormValues>,
@@ -21,11 +22,22 @@ export const formReducer = <FormValues extends Record<string, any>>(
       } as FormContextState<FormValues>;
 
     case FormActionsTypes.SetValue:
-      const isDirtyField =
-        state.values[action.payload.field] !== action.payload.value;
+      const isDirtyField = getIsFieldDirty(
+        state.initialValues[action.payload.field],
+        action.payload.value
+      );
+
+      const newFields = {
+        ...state.fields,
+        [action.payload.field]: {
+          ...state.fields[action.payload.field],
+          dirty: isDirtyField,
+          error: undefined,
+        },
+      };
 
       const isFormDirty =
-        Object.values(state.fields).some((f) => f.dirty) || isDirtyField;
+        Object.values(newFields).some((f) => f.dirty) || isDirtyField;
 
       return {
         ...state,
@@ -34,14 +46,7 @@ export const formReducer = <FormValues extends Record<string, any>>(
           ...state.values,
           [action.payload.field]: action.payload.value,
         },
-        fields: {
-          ...state.fields,
-          [action.payload.field]: {
-            ...state.fields[action.payload.field],
-            dirty: isDirtyField,
-            error: undefined,
-          },
-        },
+        fields: newFields,
       };
 
     default:

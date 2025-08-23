@@ -7,8 +7,8 @@
 
 .checkbox {
   appearance: none;
-  -webkit-appearance: none;
-  -moz-appearance: none;
+  padding: 0;
+  margin: 0;
 
   width: 20px;
   height: 20px;
@@ -80,8 +80,17 @@
 }
 
 .text {
-  font-size: 14px;
+  font-size: 12px;
   line-height: 18px;
   color: var(--default-text);
   user-select: none;
+  text-transform: uppercase;
+}
+
+.fieldset {
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
 }

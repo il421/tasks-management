@@ -2,6 +2,7 @@ import LibDatePicker from "react-datepicker";
 import { forwardRef, FunctionComponent } from "react";
 import { Button, ButtonProps } from "../button";
 import "react-datepicker/dist/react-datepicker.css";
+import styles from "./date-picker.module.css";
 
 interface DatePickerProps {
   selectedDate: Date | undefined;
@@ -15,8 +16,12 @@ export const DatePicker: FunctionComponent<DatePickerProps> = ({
   setSelectedDate,
 }) => {
   const ExampleCustomInput = forwardRef<typeof Button, ButtonProps>(
-    ({ value, onClick }) => {
-      return <Button onClick={onClick}>{value || DATE_PLACEHOLDER}</Button>;
+    ({ value, onClick }, ref) => {
+      return (
+        <Button onClick={onClick} className={styles.dataPicker}>
+          {value || DATE_PLACEHOLDER}
+        </Button>
+      );
     }
   );
 

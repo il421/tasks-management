@@ -1,0 +1,11 @@
+.dataPicker {
+  color: var(--default-text);
+  border: 2px solid var(--button-primary);
+  border-radius: 4px;
+  background: var(--main-background);
+}
+
+.dataPicker:hover {
+  border: 2px solid var(--button-primary-light);
+  transition: border-color 0.2s;
+}
