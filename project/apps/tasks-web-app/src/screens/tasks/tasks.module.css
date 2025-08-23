@@ -1,0 +1,10 @@
+.title {
+  margin-bottom: 24px;
+  margin-top: 24px;
+
+  font-size: 36px;
+  color: var(--default-text);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  text-align: center;
+}

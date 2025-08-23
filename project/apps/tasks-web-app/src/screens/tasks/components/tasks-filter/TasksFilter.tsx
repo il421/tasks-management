@@ -1,30 +1,24 @@
-import { FunctionComponent, useState } from "react";
-import { DatePicker } from "@project/ui";
-import { TaskArgs, TaskStatus } from "../../../../services/gateways";
-import { DateTime } from "luxon";
+import { FunctionComponent } from "react";
+import { TaskArgs } from "../../../../services/gateways";
+import { FormContextProvider } from "@project/form-api";
+import { DatePickerField } from "../../../../ui-components/form-fields";
 
 interface TasksFilterProps {
   children: (filter: TaskArgs) => React.ReactNode;
 }
+
 export const TasksFilter: FunctionComponent<TasksFilterProps> = ({
   children,
 }) => {
-  const [dueDate, setDueDate] = useState<Date | null>(null);
-  const [status, setStatuses] = useState<TaskStatus[]>([]);
-  const [priority, setPriority] = useState(undefined);
-
   return (
     <div>
-      <div>
-        <DatePicker selectedDate={dueDate} setSelectedDate={setDueDate} />
-      </div>
-      {children({
-        dueDate: !!dueDate
-          ? DateTime.fromJSDate(dueDate).toISODate() ?? ""
-          : undefined,
-        status,
-        priority,
-      })}
+      <FormContextProvider<TaskArgs> initialValues={{}}>
+        {
+          <div>
+            <DatePickerField name="dueDate" />
+          </div>
+        }
+      </FormContextProvider>
     </div>
   );
 };
