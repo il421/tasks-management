@@ -10,7 +10,7 @@ export const AssignButton: FunctionComponent<AssignButtonProps> = ({
   variant,
 }) => {
   return (
-    <Button onClick={onClick} variant={variant}>
+    <Button onClick={onClick} variant={variant} type="button">
       <FontAwesomeIcon icon={faUserCheck} />
       <span>Assign</span>
     </Button>

@@ -1,0 +1,12 @@
+.required {
+  position: relative;
+}
+
+.required:before {
+  position: absolute;
+  content: '*';
+  font-size: 18px;
+  color: var(--card-danger-border);
+  top: 0;
+  right: -10px;
+}

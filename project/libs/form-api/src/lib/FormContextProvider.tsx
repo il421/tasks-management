@@ -1,4 +1,4 @@
-import { useReducer } from "react";
+import { useEffect, useReducer } from "react";
 import { FormContext } from "./form.context";
 import { formReducer } from "./form.reducer";
 import { formDefaultState } from "./form.constants";
@@ -8,7 +8,7 @@ import {
   submittingFailedForm,
   submittingForm,
 } from "./form.actions";
-import { FormContextState } from "./form.types";
+import { FormActionsTypes, FormContextState } from "./form.types";
 
 interface FormContextProviderProps<FormValues extends object> {
   initialValues: FormValues;
@@ -19,13 +19,28 @@ interface FormContextProviderProps<FormValues extends object> {
 export const FormContextProvider = <FormValues extends object>(
   props: FormContextProviderProps<FormValues>
 ) => {
-  const { initialValues, children } = props;
+  const { initialValues, children, onSubmit } = props;
 
   const [state, dispatch] = useReducer(formReducer, {
     ...formDefaultState,
     initialValues,
     values: initialValues,
   });
+
+  // Handle form submitting
+  useEffect(() => {
+    if (onSubmit && state.isSubmitting) {
+      onSubmit(state.values)
+        .then(() => {
+          dispatch({ type: FormActionsTypes.Submitting, payload: false });
+          dispatch({ type: FormActionsTypes.Failed, payload: false });
+        })
+        .catch(() => {
+          dispatch({ type: FormActionsTypes.Submitting, payload: false });
+          dispatch({ type: FormActionsTypes.Failed, payload: true });
+        });
+    }
+  }, [state.isSubmitting]);
 
   return (
     <FormContext.Provider

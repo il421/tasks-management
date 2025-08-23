@@ -5,14 +5,16 @@
 }
 
 .label {
-  font-size: 14px;
+  font-size: 12px;
+  line-height: 18px;
   color: var(--default-text);
+  text-transform: uppercase;
 }
 
 .textarea {
   border: 1px solid var(--disabled);
   border-radius: 4px;
-  padding: 4px;
+  padding: 8px;
   font-size: 14px;
   line-height: 18px;
   color: var(--default-text);

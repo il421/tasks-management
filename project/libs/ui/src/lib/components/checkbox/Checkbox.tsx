@@ -12,6 +12,7 @@ export interface CheckboxProps
     InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   indeterminate?: boolean;
+  asRadio?: boolean;
 }
 
 export const Checkbox: FunctionComponent<CheckboxProps> = ({
@@ -19,12 +20,13 @@ export const Checkbox: FunctionComponent<CheckboxProps> = ({
   className = "",
   indeterminate = false,
   children,
+  asRadio = false,
   ...rest
 }) => {
   const ref = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (ref.current) {
+    if (!asRadio && ref.current) {
       ref.current.indeterminate = Boolean(indeterminate);
       // keep appearance consistent when indeterminate
       if (indeterminate) {
@@ -35,11 +37,13 @@ export const Checkbox: FunctionComponent<CheckboxProps> = ({
     }
   }, [indeterminate]);
 
+  const type = asRadio ? "radio" : "checkbox";
+
   return (
     <label className={`${styles.wrapper} ${className}`}>
       <input
         ref={ref}
-        type="checkbox"
+        type={type}
         className={styles.checkbox}
         aria-checked={rest.checked}
         {...rest}

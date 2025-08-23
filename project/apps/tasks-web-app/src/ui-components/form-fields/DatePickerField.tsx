@@ -1,16 +1,16 @@
 import { FunctionComponent, useMemo } from "react";
-import { DatePicker } from "@project/ui";
+import { DatePicker, DatePickerProps } from "@project/ui";
 import { useFormContext } from "@project/form-api";
 import { DateTime } from "luxon";
-import styles from "./form-fields.module.css";
 
-interface DatePickerFieldProps {
+interface DatePickerFieldProps
+  extends Omit<DatePickerProps, "setSelectedDate" | "selectedDate"> {
   name: string;
-  label: string;
 }
 export const DatePickerField: FunctionComponent<DatePickerFieldProps> = ({
   name,
   label,
+  required,
 }) => {
   const { state, actions } = useFormContext();
   const value = useMemo(() => {
@@ -18,17 +18,16 @@ export const DatePickerField: FunctionComponent<DatePickerFieldProps> = ({
   }, [state, name]);
 
   return (
-    <div className={styles.wrapper}>
-      <label className={styles.label}>{label}</label>
-      <DatePicker
-        selectedDate={value}
-        setSelectedDate={(date) => {
-          actions.setValue(
-            name,
-            date ? DateTime.fromJSDate(date).toISODate() : undefined
-          );
-        }}
-      />
-    </div>
+    <DatePicker
+      label={label}
+      required={required}
+      selectedDate={value}
+      setSelectedDate={(date) => {
+        actions.setValue(
+          name,
+          date ? DateTime.fromJSDate(date).toISODate() : undefined
+        );
+      }}
+    />
   );
 };

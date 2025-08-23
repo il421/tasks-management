@@ -9,3 +9,18 @@
   border: 2px solid var(--button-primary-light);
   transition: border-color 0.2s;
 }
+
+
+.label {
+  font-size: 12px;
+  line-height: 18px;
+  text-transform: uppercase;
+  color: var(--default-text);
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  align-items: start;
+}

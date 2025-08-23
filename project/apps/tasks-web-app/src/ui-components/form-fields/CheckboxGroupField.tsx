@@ -19,6 +19,7 @@ export const CheckboxGroupField: FunctionComponent<CheckboxFieldProps> = ({
   return (
     <CheckboxGroup
       {...props}
+      name={name}
       values={currentValues}
       onChange={(newValues) => {
         actions.setValue(name, newValues);

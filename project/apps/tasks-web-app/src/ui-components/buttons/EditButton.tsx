@@ -10,7 +10,7 @@ export const EditButton: FunctionComponent<EditButtonProps> = ({
   variant,
 }) => {
   return (
-    <Button onClick={onClick} variant={variant}>
+    <Button onClick={onClick} variant={variant} type="button">
       <FontAwesomeIcon icon={faEdit} />
       <span>Edit</span>
     </Button>

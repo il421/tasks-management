@@ -11,7 +11,7 @@ export const CompleteButton: FunctionComponent<CompleteButtonProps> = ({
   variant,
 }) => {
   return (
-    <Button onClick={onClick} variant={variant}>
+    <Button onClick={onClick} variant={variant} type="button">
       <FontAwesomeIcon icon={faCheck} />
       <span>Complete</span>
     </Button>
