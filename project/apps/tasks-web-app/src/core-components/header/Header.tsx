@@ -9,8 +9,8 @@ export const Header: FunctionComponent = () => {
   return (
     <header className={styles.header}>
       <Logo />
-      <DarkModeSwitch />
       <Nav />
+      <DarkModeSwitch />
       <Notifications />
     </header>
   );
