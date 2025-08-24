@@ -6,9 +6,10 @@ export const Toggle: FunctionComponent<ToggleProps> = ({
   checked,
   onChange,
   disabled,
+  className,
 }) => {
   return (
-    <label className={styles.switch}>
+    <label className={`${styles.switch} ${className} `}>
       <input
         type="checkbox"
         checked={checked}

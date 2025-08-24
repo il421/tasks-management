@@ -1,6 +1,7 @@
 .nav {
   align-self: center;
   justify-self: center;
+  grid-column: 1/3;
 }
 
 .navWrapper {
@@ -9,7 +10,24 @@
 }
 
 .navItem, .navItem:hover {
-  font-size: 18px;
+  position: relative;
+  font-size: 16px;
   color: var(--button-secondary);
   letter-spacing: 1px;
+  user-select: none;
+}
+
+.navItemActive, .navItemActive:hover {
+  position: absolute;
+  left: 0;
+  bottom: -4px;
+  width: 100%;
+  height: 2px;
+  background: var(--button-secondary);
+}
+
+@media (min-width: 575px) {
+  .navItem, .navItem:hover  {
+    font-size: 18px;
+  }
 }

@@ -1,6 +1,6 @@
 import { FunctionComponent } from "react";
 import { ThemeProvider } from "@project/ui";
-import { useCoreStore } from "../../stores/use-core-store";
+import { useCoreStore } from "../../stores";
 import { Header } from "../header/Header";
 import styles from "./main-layout.module.css";
 import { Outlet } from "react-router-dom";

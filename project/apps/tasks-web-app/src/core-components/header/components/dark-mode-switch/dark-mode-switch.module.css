@@ -2,6 +2,7 @@
   justify-self: end;
   display: flex;
   align-items: center;
+  align-self: stretch;
   gap: 8px;
 }
 
@@ -19,3 +20,15 @@
   composes: icon;
   color: var(--light-mode-icon);
 }
+
+.toggle {
+  display: none;
+}
+
+@media (min-width: 575px) {
+  .toggle {
+    display: block;
+  }
+}
+
+

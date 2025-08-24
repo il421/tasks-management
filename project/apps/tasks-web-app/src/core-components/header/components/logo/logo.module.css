@@ -1,0 +1,5 @@
+.title {
+  color: var(--button-secondary);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
