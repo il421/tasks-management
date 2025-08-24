@@ -13,8 +13,8 @@ export const CreateTaskScreen: FunctionComponent = () => {
   const onSubmit = async (values: Partial<TaskDto>) => {
     await createTask({
       ...values,
-      title: values.title!.trim(),
-      description: values.description!.trim(),
+      title: values.title ? values.title.trim() : "",
+      description: values.description ? values.description.trim() : "",
       status: TaskStatus.Pending,
       dueDate: values.dueDate!,
       priority: values.priority,

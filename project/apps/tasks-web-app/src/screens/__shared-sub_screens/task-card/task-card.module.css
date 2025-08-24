@@ -3,6 +3,13 @@
   min-height: 235px;
 }
 
+@media (max-width: 1085px) {
+  .taskCard {
+    padding: 18px;
+  }
+}
+
+
 .buttons {
   display: flex;
   flex-direction: row;
@@ -53,8 +60,8 @@
 
 .closeButton {
   position: absolute;
-  top: 12px;
-  right: 12px;
+  top: 8px;
+  right: 8px;
   cursor: pointer;
   transition: transform .2s, opacity .2s;
 }

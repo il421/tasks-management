@@ -23,7 +23,12 @@ export const DatePicker: FunctionComponent<DatePickerProps> = ({
   return (
     <label className={`${styles.wrapper} ${className}`}>
       {label && <span className={labelStyles}>{label}</span>}
-      <input type="date" className={styles.input} {...rest} />
+      <input
+        type="date"
+        className={styles.input}
+        {...rest}
+        value={rest.value ?? ""}
+      />
       {error && <span className={errorStyles.error}>{error}</span>}
     </label>
   );

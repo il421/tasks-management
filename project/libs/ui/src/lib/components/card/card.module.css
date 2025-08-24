@@ -43,6 +43,7 @@
 .desc {
   font-size: 14px;
   color: var(--default-text);
+  word-break: break-word;
 }
 
 .content {
