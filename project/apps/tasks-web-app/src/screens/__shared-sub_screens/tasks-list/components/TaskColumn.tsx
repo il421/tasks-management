@@ -9,7 +9,7 @@ export const TaskColumn: FunctionComponent<TaskColumnProps> = ({
 }) => {
   return (
     <div>
-      <h2 className={styles.title}>{title}</h2>
+      <h3 className={styles.title}>{title}</h3>
       <div className={styles.wrapper}>
         {tasks.map((task) => (
           <TaskCard task={task} key={task.id} />

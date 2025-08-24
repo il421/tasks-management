@@ -5,6 +5,7 @@ import { MainLayout } from "../../../core-components";
 import { redirectToAgenda } from "./router.utils";
 import { NotFound } from "../../../core-components/not-found/NotFound";
 import { CreateTaskScreen } from "../../../screens/create-task";
+import { EditTaskScreen } from "../../../screens/edit-task";
 
 export const router = createBrowserRouter([
   {
@@ -25,13 +26,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "tasks/add",
-        // loader: requireId,
         element: <CreateTaskScreen />,
       },
       {
         path: "tasks/edit/:id",
-        // loader: requireId,
-        element: <div />,
+        element: <EditTaskScreen />,
       },
       // 404 for anything else under the root
       { path: "*", element: <NotFound /> },

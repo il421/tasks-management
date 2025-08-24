@@ -27,26 +27,36 @@ export const useSearchTasks = (args?: TaskArgs) => {
   });
 };
 
-export const useGetTask = (id: string) => {
+export const useGetTask = (id?: string) => {
   const { tasks } = useGateways();
-  return useQuery<TaskRdo, AxiosError>({
+  return useQuery<TaskModel | undefined, AxiosError>({
     queryKey: [QueryKeys.tasks, id],
-    queryFn: () => tasks.get(id),
+    queryFn: async () => {
+      if (id) {
+        const res = await tasks.get(id);
+        return new TaskModel(res);
+      }
+
+      return undefined;
+    },
+    enabled: !!id,
   });
 };
 
 export const useCreateTask = () => {
   const { tasks } = useGateways();
-  const { success, error } = useNotificationsStore();
+  const { success, error, setShowOverlay } = useNotificationsStore();
   const queryClient = useQueryClient();
 
   return useMutation<TaskRdo, AxiosError, TaskDto>({
     mutationFn: tasks.create,
-    onSuccess: () => {
-      invalidateAllTasks(queryClient);
+    onSuccess: async () => {
+      await invalidateAllTasks(queryClient);
+      setShowOverlay(false);
       success(TASK_MESSAGES.UPDATED);
     },
     onError: (e) => {
+      setShowOverlay(false);
       error(e.message);
     },
   });
@@ -54,16 +64,18 @@ export const useCreateTask = () => {
 
 export const useUpdateTask = () => {
   const { tasks } = useGateways();
-  const { success, error } = useNotificationsStore();
+  const { success, error, setShowOverlay } = useNotificationsStore();
   const queryClient = useQueryClient();
 
   return useMutation<TaskRdo, AxiosError, { id: string; payload: TaskDto }>({
     mutationFn: ({ id, payload }) => tasks.update(id, payload),
-    onSuccess: () => {
-      invalidateAllTasks(queryClient);
+    onSuccess: async () => {
+      await invalidateAllTasks(queryClient);
+      setShowOverlay(false);
       success(TASK_MESSAGES.UPDATED);
     },
     onError: (e) => {
+      setShowOverlay(false);
       error(e.message);
     },
   });
@@ -71,16 +83,18 @@ export const useUpdateTask = () => {
 
 export const useDeleteTask = () => {
   const { tasks } = useGateways();
-  const { success, error } = useNotificationsStore();
+  const { success, error, setShowOverlay } = useNotificationsStore();
   const queryClient = useQueryClient();
 
   return useMutation<void, AxiosError, string>({
     mutationFn: tasks.delete,
-    onSuccess: () => {
-      invalidateAllTasks(queryClient);
+    onSuccess: async () => {
+      await invalidateAllTasks(queryClient);
+      setShowOverlay(false);
       success(TASK_MESSAGES.DELETED);
     },
     onError: (e) => {
+      setShowOverlay(false);
       error(e.message);
     },
   });

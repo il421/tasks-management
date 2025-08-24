@@ -1,0 +1,10 @@
+.form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: repeat(3, auto);
+  gap: 16px;
+}
+
+.textarea {
+  grid-column: 1/3;
+}

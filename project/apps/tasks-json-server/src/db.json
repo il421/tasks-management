@@ -2,19 +2,19 @@
   "tasks": [
     {
       "id": "3",
-      "title": "Review Code",
+      "title": "Review Codeddddddsssss",
       "description": "Review the latest code changes.",
-      "dueDate": "2025-08-25",
+      "dueDate": "Sun Aug 24 2025",
       "priority": "low",
-      "status": "pending",
+      "status": "in-progress",
       "createdAt": "2025-07-30T09:00:00Z",
-      "updatedAt": "2025-07-30T09:00:00Z"
+      "updatedAt": "2025-08-24"
     },
     {
       "id": "4",
       "title": "Design Meeting",
       "description": "Attend the design meeting with the team.",
-      "dueDate": "2025-09-05",
+      "dueDate": "2025-08-24",
       "priority": "medium",
       "status": "completed",
       "createdAt": "2025-08-04T14:00:00Z",
@@ -24,9 +24,9 @@
       "id": "5",
       "title": "Prepare Presentation",
       "description": "Create slides for the upcoming presentation.",
-      "dueDate": "2025-09-12",
+      "dueDate": "2025-08-24",
       "priority": "high",
-      "status": "pending",
+      "status": "in-progress",
       "createdAt": "2025-08-05T16:30:00Z",
       "updatedAt": "2025-08-05T16:30:00Z"
     },
@@ -34,27 +34,17 @@
       "id": "7",
       "title": "Client Feedback",
       "description": "Gather feedback from clients on the new feature.",
-      "dueDate": "2025-09-03",
+      "dueDate": "2025-08-24",
       "priority": "low",
-      "status": "pending",
+      "status": "in-progress",
       "createdAt": "2025-08-06T09:45:00Z",
       "updatedAt": "2025-08-06T09:45:00Z"
-    },
-    {
-      "id": "8",
-      "title": "Update Documentation",
-      "description": "Revise the project documentation.",
-      "dueDate": "2025-09-10",
-      "priority": "medium",
-      "status": "pending",
-      "createdAt": "2025-08-07T11:00:00Z",
-      "updatedAt": "2025-08-07T11:00:00Z"
     },
     {
       "id": "9",
       "title": "Deploy to Server",
       "description": "Deploy the latest build to the staging server.",
-      "dueDate": "2025-08-27",
+      "dueDate": "2025-08-24",
       "priority": "high",
       "status": "in-progress",
       "createdAt": "2025-08-08T13:30:00Z",
@@ -64,243 +54,21 @@
       "id": "10",
       "title": "Team Lunch",
       "description": "Organize team lunch for the project team.",
-      "dueDate": "2025-09-01",
+      "dueDate": "2025-08-24",
       "priority": "low",
       "status": "completed",
       "createdAt": "2025-08-09T10:15:00Z",
       "updatedAt": "2025-08-09T10:15:00Z"
     },
     {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "yXBw23P"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "Gsqe6N_"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "bYQP1DD"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "1wwjvqE"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "pkUGkdx"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "9irqkPo"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "bOW4XkS"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "6GdWPn-"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "rvv6rhY"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "AkYJhlo"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "ylLIRiD"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "mYTCCmr"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "sXyEK4t"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "EwFTs8a"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "hgtkRH-"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "IYIhQpL"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "jHPMT4b"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "jCb2tSS"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "B7eBlJ2"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "0IdCgpD"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "UulH1z9"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "chCEmKX"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "dcI-jvO"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "gy2_C6S"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "CKETFzt"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "iR1pG5V"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "UeQezz1"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "O-lJD4x"
-    },
-    {
-      "priority": [
-        "medium"
-      ],
-      "description": "dd",
-      "title": "ddd",
-      "id": "DXBgJvk"
+      "priority": "low",
+      "dueDate": "2025-08-12",
+      "title": "sss",
+      "description": "sss",
+      "status": "pending",
+      "createdAt": "2025-08-24",
+      "updatedAt": "2025-08-24",
+      "id": "gjBLcO-"
     }
   ]
 }

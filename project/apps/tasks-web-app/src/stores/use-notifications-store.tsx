@@ -8,16 +8,19 @@ export interface NotificationState {
 
 export interface NotificationsStore {
   notifications: NotificationState[];
+  showOverlay: boolean;
   close: (id: string) => void;
   notify: (args: Omit<NotificationState, "id">) => void;
   error: (error: string) => void;
   success: (message: string) => void;
+  setShowOverlay: (value: boolean) => void;
 }
 
 const DEFAULT_NOTIFICATION_DURATION = 3000;
 
 export const useNotificationsStore = create<NotificationsStore>((set, get) => ({
   notifications: [],
+  showOverlay: false,
   notify: (args) => {
     const { notifications, close } = get();
     const id = Math.random().toString();
@@ -59,5 +62,9 @@ export const useNotificationsStore = create<NotificationsStore>((set, get) => ({
       message,
       type: "success",
     });
+  },
+
+  setShowOverlay: (value: boolean) => {
+    set({ showOverlay: value });
   },
 }));

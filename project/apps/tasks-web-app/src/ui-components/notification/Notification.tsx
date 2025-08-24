@@ -1,20 +1,19 @@
-import { NotificationState } from "../../../../stores";
 import { FunctionComponent } from "react";
-import styles from "./notifications.module.css";
+import styles from "./notification.module.css";
 import { Card } from "@project/ui";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faWarning } from "@fortawesome/free-solid-svg-icons";
 
-interface NotificationProps extends NotificationState {
-  onClose: (id: string) => void;
-  id: string;
+interface NotificationProps {
+  message: string;
+  type: "danger" | "success";
+  onClick?: () => void;
 }
 
 export const Notification: FunctionComponent<NotificationProps> = ({
   type,
-  id,
-  onClose,
   message,
+  onClick,
 }) => {
   const className = type === "danger" ? styles.error : styles.success;
   const icon = type === "danger" ? faWarning : faCheck;
@@ -29,9 +28,7 @@ export const Notification: FunctionComponent<NotificationProps> = ({
         </div>
       }
       className={styles.notification}
-      onClick={() => {
-        onClose(id);
-      }}
+      onClick={onClick}
     />
   );
 };

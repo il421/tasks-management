@@ -16,6 +16,7 @@ export const TextareaField: FunctionComponent<TextareaFieldProps> = ({
 }) => {
   const { state, actions } = useFormContext();
   const value = state.values[name];
+
   return (
     <Textarea
       {...rest}

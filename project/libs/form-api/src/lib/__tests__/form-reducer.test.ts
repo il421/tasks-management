@@ -26,7 +26,6 @@ const initialState: FormContextState<TestFormValues> = {
   isSubmitting: false,
   isFailedSubmit: false,
   dirty: false,
-  invalid: false,
 };
 
 describe("formReducer", () => {
@@ -121,5 +120,32 @@ describe("formReducer", () => {
     // @ts-expect-error – testing unhandled action
     const state = formReducer(initialState, action);
     expect(state).toBe(initialState);
+  });
+
+  it("should set errors on specified fields", () => {
+    const state = formReducer(initialState, {
+      type: FormActionsTypes.SetErrors,
+      payload: { name: "Name is required", age: "Age must be > 18" },
+    });
+
+    expect(state.fields.name.error).toBe("Name is required");
+    expect(state.fields.age.error).toBe("Age must be > 18");
+  });
+
+  it("should clear error if payload value is undefined", () => {
+    const withError = {
+      ...initialState,
+      fields: {
+        ...initialState.fields,
+        name: { dirty: false, error: "Some error" },
+      },
+    };
+
+    const state = formReducer(withError, {
+      type: FormActionsTypes.SetErrors,
+      payload: { name: undefined },
+    });
+
+    expect(state.fields.name.error).toBeUndefined();
   });
 });

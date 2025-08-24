@@ -15,5 +15,10 @@
       "default": "./dist/index.js"
     }
   },
-  "dependencies": {}
+  "dependencies": {},
+  "scripts": {
+    "build": "vite build",
+    "test": "vitest"
+
+  }
 }

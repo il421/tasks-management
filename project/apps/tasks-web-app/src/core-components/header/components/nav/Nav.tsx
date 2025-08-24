@@ -27,7 +27,11 @@ export const Nav: FunctionComponent = () => {
                 type="button"
               >
                 {i.title.toUpperCase()}
-                {isActive && <span className={styles.navItemActive} />}
+                {isActive && (
+                  <span
+                    className={`${styles.navItemActive} animate__animated animate__fadeIn`}
+                  />
+                )}
               </Button>
             </li>
           );

@@ -3,7 +3,7 @@
 /* Light theme defaults */
 :root {
   --default-text: #212d3b;
-  --main-background: #fff;
+  --main-background: rgba(255, 255, 255, 0.26);
   --card-background: #f4f4f5;
   --header-background: #212d3b;
   --button-primary: #037cc0;
@@ -23,6 +23,7 @@
   --card-success-border: #6bbf8e;
   --card-warning-border: #e0a64b;
   --card-danger-border: #d46a6a;
+  --overlay: #FFFFFFBF;
 
   --breakpoint-xs-min: 0px;
   --breakpoint-xs-max: 575px;
@@ -64,6 +65,7 @@
   --card-success-border: #4caf7a;
   --card-warning-border: #d38b3a;
   --card-danger-border: #c25555;
+  --overlay: #FFFFFFBF;
 }
 
 .themeProvider {

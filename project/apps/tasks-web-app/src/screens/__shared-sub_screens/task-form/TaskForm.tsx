@@ -1,0 +1,63 @@
+import { FunctionComponent } from "react";
+import { FormContextProvider } from "@project/form-api";
+import { TaskDto, TaskPriority } from "../../../services/gateways";
+import styles from "./task-form.module.css";
+import {
+  CheckboxGroupField,
+  DatePickerField,
+  TextareaField,
+  TextField,
+} from "../../../ui-components/form-fields";
+import { SubmitButton } from "../../../ui-components/buttons";
+import { Notification } from "../../../ui-components/notification";
+import { TaskFormProps } from "./task-form.types";
+import { getValidationErrors } from "./task-form.validator";
+import { useNotificationsStore } from "../../../stores";
+
+export const TaskForm: FunctionComponent<TaskFormProps> = ({
+  onSubmit,
+  error,
+  initialValues,
+}) => {
+  const isEdit = !!initialValues;
+  const { setShowOverlay } = useNotificationsStore();
+
+  return (
+    <FormContextProvider<Partial<TaskDto>>
+      initialValues={isEdit ? initialValues : { priority: TaskPriority.Low }}
+      onSubmit={async (values, setErrors) => {
+        const errors = getValidationErrors(values);
+
+        if (errors) {
+          setErrors(errors);
+          return Promise.reject();
+        }
+        setShowOverlay(true);
+        await onSubmit(values);
+      }}
+    >
+      {() => (
+        <form className={styles.form}>
+          <CheckboxGroupField
+            name="priority"
+            label="priority"
+            asRadio
+            required
+            options={Object.values(TaskPriority)}
+          />
+          <DatePickerField name="dueDate" label="due date" required />
+          <TextField name="title" label="Title" required />
+          <TextareaField
+            name="description"
+            label="Description"
+            className={styles.textarea}
+            rows={6}
+          />
+
+          <SubmitButton />
+          {error && <Notification type="danger" message={error?.message} />}
+        </form>
+      )}
+    </FormContextProvider>
+  );
+};

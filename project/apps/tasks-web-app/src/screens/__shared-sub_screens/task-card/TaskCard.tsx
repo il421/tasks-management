@@ -70,13 +70,17 @@ export const TaskCard: FunctionComponent<TaskCardProps> = ({ task }) => {
         )}
         {isUnassigned && (
           <AssignButton
-            onClick={() => updateTaskStatus(TaskStatus.InProgress, task)}
+            onClick={() => {
+              updateTaskStatus(TaskStatus.InProgress, task);
+            }}
             variant={priorityCardVariant}
           />
         )}
         {isInProgress && (
           <CompleteButton
-            onClick={() => updateTaskStatus(TaskStatus.Completed, task)}
+            onClick={() => {
+              updateTaskStatus(TaskStatus.Completed, task);
+            }}
             variant={priorityCardVariant}
           />
         )}
