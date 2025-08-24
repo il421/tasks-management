@@ -8,3 +8,10 @@
 .textarea {
   grid-column: 1/3;
 }
+
+.buttonsWrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: baseline;
+}

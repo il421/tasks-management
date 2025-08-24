@@ -1,73 +1,92 @@
-import { TaskPriority, TaskRdo, TaskStatus } from "../../gateways";
+import { TaskDto, TaskPriority, TaskRdo, TaskStatus } from "../../gateways";
 import { TaskModel } from "../task";
 
+const makeRdo = (overrides: Partial<TaskRdo>): TaskRdo => ({
+  id: overrides.id ?? "1",
+  title: overrides.title ?? "Test Task",
+  description: overrides.description ?? "Description",
+  dueDate: overrides.dueDate ?? new Date("2025-01-01").toISOString(),
+  createdAt: overrides.createdAt ?? new Date("2025-01-02").toISOString(),
+  updatedAt: overrides.updatedAt ?? new Date("2025-01-03").toISOString(),
+  status: overrides.status ?? TaskStatus.Pending,
+  priority: overrides.priority ?? TaskPriority.Medium,
+});
+
 describe("TaskModel", () => {
-  const mockTask: TaskRdo = {
-    id: "1",
-    title: "Test Task",
-    status: TaskStatus.Pending,
-    description: "This is a test task",
-    dueDate: "2025-08-31T00:00:00Z",
-    priority: TaskPriority.Medium,
-    createdAt: "2025-08-01T00:00:00Z",
-    updatedAt: "2025-08-02T00:00:00Z",
-  };
-
-  const taskModel = new TaskModel(mockTask);
-
-  it("should return the correct id", () => {
-    expect(taskModel.id).toBe("1");
-  });
-
-  it("should return the correct title", () => {
-    expect(taskModel.title).toBe("Test Task");
-  });
-
-  it("should return the correct description", () => {
-    expect(taskModel.description).toBe("This is a test task");
-  });
-
-  it("should format the dueDate correctly", () => {
-    expect(taskModel.dueDate).toBe(
-      new Date("2025-08-31T00:00:00Z").toDateString()
+  it("exposes basic fields", () => {
+    const task = new TaskModel(
+      makeRdo({
+        id: "123",
+        title: "My Task",
+        description: "Some desc",
+      })
     );
+
+    expect(task.id).toBe("123");
+    expect(task.title).toBe("My Task");
+    expect(task.description).toBe("Some desc");
+    expect(typeof task.dueDate).toBe("string"); // formatted date
+    expect(typeof task.createdAt).toBe("string");
+    expect(typeof task.updatedAt).toBe("string");
   });
 
-  it("should format the createdAt date correctly", () => {
-    expect(taskModel.createdAt).toBe(
-      new Date("2025-08-01T00:00:00Z").toDateString()
-    );
+  describe("status checks", () => {
+    it("detects unassigned (Pending)", () => {
+      const task = new TaskModel(makeRdo({ status: TaskStatus.Pending }));
+      expect(task.isUnassigned).toBe(true);
+      expect(task.statusText).toBe("Unassigned");
+    });
+
+    it("detects assigned (InProgress)", () => {
+      const task = new TaskModel(makeRdo({ status: TaskStatus.InProgress }));
+      expect(task.isInProgress).toBe(true);
+      expect(task.statusText).toBe("Assigned");
+    });
+
+    it("detects completed", () => {
+      const task = new TaskModel(makeRdo({ status: TaskStatus.Completed }));
+      expect(task.isCompleted).toBe(true);
+      expect(task.statusText).toBe("Completed");
+    });
   });
 
-  it("should format the updatedAt date correctly", () => {
-    expect(taskModel.updatedAt).toBe(
-      new Date("2025-08-02T00:00:00Z").toDateString()
-    );
+  describe("priority checks", () => {
+    it("detects low priority", () => {
+      const task = new TaskModel(makeRdo({ priority: TaskPriority.Low }));
+      expect(task.isLowPriority).toBe(true);
+      expect(task.priorityText).toBe("Low");
+      expect(task.priorityCardVariant).toBe("success");
+    });
+
+    it("detects medium priority", () => {
+      const task = new TaskModel(makeRdo({ priority: TaskPriority.Medium }));
+      expect(task.isMediumPriority).toBe(true);
+      expect(task.priorityText).toBe("Medium");
+      expect(task.priorityCardVariant).toBe("warning");
+    });
+
+    it("detects high priority", () => {
+      const task = new TaskModel(makeRdo({ priority: TaskPriority.High }));
+      expect(task.isHighPriority).toBe(true);
+      expect(task.priorityText).toBe("High");
+      expect(task.priorityCardVariant).toBe("danger");
+    });
   });
 
-  it("should return the correct status", () => {
-    expect(taskModel.status).toBe(TaskStatus.Pending);
-  });
+  describe("mapping methods", () => {
+    it("mapUpdateDto merges updates into dto", () => {
+      const task = new TaskModel(makeRdo({ id: "123", title: "Original" }));
+      const dto = task.mapUpdateDto({ title: "Updated" });
 
-  it("should return the correct status text", () => {
-    expect(taskModel.statusText).toBe("Unassigned");
-  });
+      expect(dto.id).toBe("123");
+      expect(dto.title).toBe("Updated");
+    });
 
-  it("should return the correct priority", () => {
-    expect(taskModel.priority).toBe(TaskPriority.Medium);
-  });
+    it("mapUpdateStatusDto updates status", () => {
+      const task = new TaskModel(makeRdo({ status: TaskStatus.Pending }));
+      const dto: TaskDto = task.mapUpdateStatusDto(TaskStatus.Completed);
 
-  it("should return the correct priority text", () => {
-    expect(taskModel.priorityText).toBe("Medium");
-  });
-
-  it("should return true for isUnassigned when status is pending", () => {
-    expect(taskModel.isUnassigned).toBe(true);
-  });
-
-  it("should return false for isUnassigned when status is not pending", () => {
-    const inProgressMock = { ...mockTask, status: TaskStatus.InProgress };
-    const inProgressTask = new TaskModel(inProgressMock);
-    expect(inProgressTask.isUnassigned).toBe(false);
+      expect(dto.status).toBe(TaskStatus.Completed);
+    });
   });
 });

@@ -1,10 +1,10 @@
 import { FunctionComponent } from "react";
 import { TaskDto, TaskStatus } from "../../services/gateways";
-import styles from "./create-task.module.css";
 import { useCreateTask } from "../../services/queries/tasks";
 import { useNavigate } from "react-router-dom";
 import { DateTime } from "luxon";
 import { TaskForm } from "../__shared-sub_screens";
+import { SectionHeading } from "../../ui-components/section-heading";
 
 export const CreateTaskScreen: FunctionComponent = () => {
   const { mutateAsync: createTask, error } = useCreateTask();
@@ -26,7 +26,7 @@ export const CreateTaskScreen: FunctionComponent = () => {
 
   return (
     <section>
-      <h2 className={styles.title}>create a new task</h2>
+      <SectionHeading>create a new task</SectionHeading>
       <TaskForm error={error} onSubmit={onSubmit} />
     </section>
   );

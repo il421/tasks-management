@@ -1,4 +1,4 @@
-import { FunctionComponent } from "react";
+import { FunctionComponent, useEffect } from "react";
 import { FormContextProvider } from "@project/form-api";
 import { TaskDto, TaskPriority } from "../../../services/gateways";
 import styles from "./task-form.module.css";
@@ -22,6 +22,12 @@ export const TaskForm: FunctionComponent<TaskFormProps> = ({
   const isEdit = !!initialValues;
   const { setShowOverlay } = useNotificationsStore();
 
+  useEffect(() => {
+    if (error) {
+      setShowOverlay(false);
+    }
+  }, [error]);
+
   return (
     <FormContextProvider<Partial<TaskDto>>
       initialValues={isEdit ? initialValues : { priority: TaskPriority.Low }}
@@ -34,6 +40,7 @@ export const TaskForm: FunctionComponent<TaskFormProps> = ({
         }
         setShowOverlay(true);
         await onSubmit(values);
+        setShowOverlay(false);
       }}
     >
       {() => (
@@ -54,8 +61,10 @@ export const TaskForm: FunctionComponent<TaskFormProps> = ({
             rows={6}
           />
 
-          <SubmitButton />
-          {error && <Notification type="danger" message={error?.message} />}
+          <div className={styles.buttonsWrapper}>
+            <SubmitButton />
+            {error && <Notification type="danger" message={error?.message} />}
+          </div>
         </form>
       )}
     </FormContextProvider>

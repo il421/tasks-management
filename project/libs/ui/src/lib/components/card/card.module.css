@@ -5,8 +5,7 @@
   padding: 32px;
   max-width: 320px;
   border-radius: 8px;
-  border: 2px;
-  border-style: solid;
+  border: 2px solid;
 }
 
 .cardInfo {

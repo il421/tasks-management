@@ -87,7 +87,7 @@ export class TaskModel {
     return undefined;
   }
 
-  public mapUpdateDto = (update: Partial<TaskDto>): TaskDto => {
+  public mapUpdateDto = (update: Partial<TaskDto>) => {
     return { ...this.dto, ...update };
   };
 

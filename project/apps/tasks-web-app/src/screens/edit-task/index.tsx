@@ -1,10 +1,10 @@
 import { FunctionComponent, useCallback, useMemo } from "react";
 import { TaskDto } from "../../services/gateways";
-import styles from "./edit-task.module.css";
 import { useGetTask, useUpdateTask } from "../../services/queries/tasks";
 import { useNavigate, useParams } from "react-router-dom";
 import { DateTime } from "luxon";
 import { TaskForm } from "../__shared-sub_screens";
+import { SectionHeading } from "../../ui-components/section-heading";
 
 export const EditTaskScreen: FunctionComponent = () => {
   const navigate = useNavigate();
@@ -39,7 +39,7 @@ export const EditTaskScreen: FunctionComponent = () => {
 
   return (
     <section>
-      <h2 className={styles.title}>edit task</h2>
+      <SectionHeading>edit task</SectionHeading>
       {initialValues && (
         <TaskForm
           error={error}

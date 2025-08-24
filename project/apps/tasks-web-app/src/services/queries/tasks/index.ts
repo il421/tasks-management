@@ -45,19 +45,14 @@ export const useGetTask = (id?: string) => {
 
 export const useCreateTask = () => {
   const { tasks } = useGateways();
-  const { success, error, setShowOverlay } = useNotificationsStore();
+  const { success } = useNotificationsStore();
   const queryClient = useQueryClient();
 
   return useMutation<TaskRdo, AxiosError, TaskDto>({
     mutationFn: tasks.create,
     onSuccess: async () => {
       await invalidateAllTasks(queryClient);
-      setShowOverlay(false);
       success(TASK_MESSAGES.UPDATED);
-    },
-    onError: (e) => {
-      setShowOverlay(false);
-      error(e.message);
     },
   });
 };
