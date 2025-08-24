@@ -38,6 +38,9 @@
   "references": [
     {
       "path": "../../libs/form-api/tsconfig.lib.json"
+    },
+    {
+      "path": "../../libs/ui/tsconfig.lib.json"
     }
   ]
 }

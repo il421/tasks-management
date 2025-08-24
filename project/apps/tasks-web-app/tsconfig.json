@@ -6,6 +6,9 @@
       "path": "../../libs/form-api"
     },
     {
+      "path": "../../libs/ui"
+    },
+    {
       "path": "./tsconfig.app.json"
     },
     {
