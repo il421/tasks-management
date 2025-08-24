@@ -6,7 +6,6 @@ import {
 } from "@tanstack/react-query";
 import { QueryKeys } from "../queries-keys.enum";
 import { useGateways } from "../../providers/gateways-providers";
-import { AxiosError } from "axios";
 import { TaskArgs, TaskDto, TaskRdo } from "../../gateways";
 import { TaskModel } from "../../models";
 import { useNotificationsStore } from "../../../stores";
@@ -18,7 +17,7 @@ const invalidateAllTasks = (queryClient: QueryClient) => {
 
 export const useSearchTasks = (args?: TaskArgs) => {
   const { tasks } = useGateways();
-  return useQuery<TaskModel[], AxiosError>({
+  return useQuery<TaskModel[], Error>({
     queryKey: [QueryKeys.tasks, args],
     queryFn: async () => {
       const data = await tasks.search(args);
@@ -29,7 +28,7 @@ export const useSearchTasks = (args?: TaskArgs) => {
 
 export const useGetTask = (id?: string) => {
   const { tasks } = useGateways();
-  return useQuery<TaskModel | undefined, AxiosError>({
+  return useQuery<TaskModel | undefined, Error>({
     queryKey: [QueryKeys.tasks, id],
     queryFn: async () => {
       if (id) {
@@ -48,7 +47,7 @@ export const useCreateTask = () => {
   const { success } = useNotificationsStore();
   const queryClient = useQueryClient();
 
-  return useMutation<TaskRdo, AxiosError, TaskDto>({
+  return useMutation<TaskRdo, Error, TaskDto>({
     mutationFn: tasks.create,
     onSuccess: async () => {
       await invalidateAllTasks(queryClient);
@@ -62,7 +61,7 @@ export const useUpdateTask = () => {
   const { success, error, setShowOverlay } = useNotificationsStore();
   const queryClient = useQueryClient();
 
-  return useMutation<TaskRdo, AxiosError, { id: string; payload: TaskDto }>({
+  return useMutation<TaskRdo, Error, { id: string; payload: TaskDto }>({
     mutationFn: ({ id, payload }) => tasks.update(id, payload),
     onSuccess: async () => {
       await invalidateAllTasks(queryClient);
@@ -81,7 +80,7 @@ export const useDeleteTask = () => {
   const { success, error, setShowOverlay } = useNotificationsStore();
   const queryClient = useQueryClient();
 
-  return useMutation<void, AxiosError, string>({
+  return useMutation<void, Error, string>({
     mutationFn: tasks.delete,
     onSuccess: async () => {
       await invalidateAllTasks(queryClient);

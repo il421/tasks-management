@@ -38,6 +38,7 @@ export const TaskForm: FunctionComponent<TaskFormProps> = ({
           setErrors(errors);
           return Promise.reject();
         }
+
         setShowOverlay(true);
         await onSubmit(values);
         setShowOverlay(false);

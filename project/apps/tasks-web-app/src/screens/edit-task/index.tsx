@@ -2,7 +2,6 @@ import { FunctionComponent, useCallback, useMemo } from "react";
 import { TaskDto } from "../../services/gateways";
 import { useGetTask, useUpdateTask } from "../../services/queries/tasks";
 import { useNavigate, useParams } from "react-router-dom";
-import { DateTime } from "luxon";
 import { TaskForm } from "../__shared-sub_screens";
 import { SectionHeading } from "../../ui-components/section-heading";
 
@@ -16,10 +15,7 @@ export const EditTaskScreen: FunctionComponent = () => {
   const onSubmit = useCallback(
     async (values: Partial<TaskDto>) => {
       if (task) {
-        const payload = task.mapUpdateDto({
-          ...values,
-          updatedAt: DateTime.now().toISODate(),
-        });
+        const payload = task.mapUpdateDto(values);
         await updateTask({ id: task.id, payload });
         navigate(-1);
       }
@@ -32,7 +28,7 @@ export const EditTaskScreen: FunctionComponent = () => {
     return {
       title: task?.title,
       description: task?.description,
-      dueDate: task?.dueDate,
+      dueDate: task?.dto.dueDate,
       priority: task?.priority,
     };
   }, [task]);

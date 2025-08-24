@@ -1,12 +1,22 @@
 .form {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: repeat(3, auto);
+  grid-template-columns: 1fr;
   gap: 16px;
 }
 
+@media (min-width: 575px) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .textarea{
+    grid-column: 1/3;
+  }
+}
+
+
 .textarea {
-  grid-column: 1/3;
+  grid-column: initial;
 }
 
 .buttonsWrapper {

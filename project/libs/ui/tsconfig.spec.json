@@ -9,6 +9,8 @@
       "node",
       "vitest"
     ],
+    "module": "esnext",
+    "moduleResolution": "bundler",
     "forceConsistentCasingInFileNames": true
   },
   "include": [

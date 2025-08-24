@@ -4,22 +4,16 @@
   "files": [],
   "references": [
     {
-      "path": "./apps/tasks-json-server-e2e"
-    },
-    {
-      "path": "./apps/tasks-json-server"
-    },
-    {
       "path": "./apps/tasks-web-app-e2e"
     },
     {
       "path": "./apps/tasks-web-app"
     },
     {
-      "path": "./libs/ui"
+      "path": "./libs/form-api"
     },
     {
-      "path": "./libs/form-api"
+      "path": "./libs/ui"
     }
-  ]
+  ],
 }

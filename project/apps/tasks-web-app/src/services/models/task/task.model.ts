@@ -1,4 +1,5 @@
 import { TaskDto, TaskPriority, TaskRdo, TaskStatus } from "../../gateways";
+import { DateTime } from "luxon";
 
 export class TaskModel {
   constructor(public dto: TaskRdo) {}
@@ -88,7 +89,7 @@ export class TaskModel {
   }
 
   public mapUpdateDto = (update: Partial<TaskDto>) => {
-    return { ...this.dto, ...update };
+    return { ...this.dto, ...update, updatedAt: DateTime.now().toISODate() };
   };
 
   public mapUpdateStatusDto = (status: TaskStatus): TaskDto => {
