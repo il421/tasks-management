@@ -1,5 +1,4 @@
 import { FunctionComponent, PropsWithChildren } from "react";
-import "../global-styles/variables.css";
 
 interface ThemeProviderProps {
   isDark?: boolean;

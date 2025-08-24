@@ -13,7 +13,9 @@
       "types": "./dist/index.esm.d.ts",
       "import": "./dist/index.esm.js",
       "default": "./dist/index.esm.js"
-    }
+    },
+    "./variables.css": "./dist/variables.css",
+    "./index.esm.css": "./dist/index.esm.css"
   },
   "dependencies": {},
   "peerDependencies": {

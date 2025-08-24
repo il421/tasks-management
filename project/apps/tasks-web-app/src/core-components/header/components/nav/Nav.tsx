@@ -19,13 +19,8 @@ export const Nav: FunctionComponent = () => {
         {navItems.map((i) => {
           const isActive = pathname.replace("/", "") === i.path;
           return (
-            <li key={i.path}>
-              <Button
-                asLink
-                className={styles.navItem}
-                onClick={() => navigate(i.path)}
-                type="button"
-              >
+            <li key={i.path} className={styles.navItem}>
+              <Button asLink onClick={() => navigate(i.path)} type="button">
                 {i.title.toUpperCase()}
                 {isActive && (
                   <span

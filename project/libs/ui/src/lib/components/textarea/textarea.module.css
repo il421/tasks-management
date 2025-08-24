@@ -18,6 +18,7 @@
   font-size: 14px;
   line-height: 18px;
   color: var(--default-text);
+  background:var(--main-background);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   outline: none;
 }

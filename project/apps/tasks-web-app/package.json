@@ -6,7 +6,7 @@
     "start": "vite",
     "build": "vite build",
     "build-preview": "npm run build & vite preview",
-    "deply": "firebase deploy --only hosting",
+    "deply": "firebase deploy --only hosting"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.0.0",
@@ -22,6 +22,7 @@
     "zustand": "^5.0.8"
   },
   "devDependencies": {
-    "@types/luxon": "^3.7.1"
+    "@types/luxon": "^3.7.1",
+    "rollup-plugin-copy": "^3.5.0"
   }
 }

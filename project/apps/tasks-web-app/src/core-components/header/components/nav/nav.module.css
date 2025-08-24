@@ -9,7 +9,7 @@
   gap: 24px;
 }
 
-.navItem, .navItem:hover {
+.navItem button, .navItem button:hover {
   position: relative;
   font-size: 16px;
   color: var(--button-secondary);
@@ -27,7 +27,7 @@
 }
 
 @media (min-width: 575px) {
-  .navItem, .navItem:hover  {
+  .navItem button, .navItem button:hover  {
     font-size: 18px;
   }
 }

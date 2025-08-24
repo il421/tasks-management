@@ -4,6 +4,8 @@ import { RoutingProvider } from "./services/providers/routing-provider/RoutingPr
 import "./../reset.css";
 import "./../index.css";
 import "animate.css";
+import "@project/ui/variables.css";
+import "@project/ui/index.esm.css";
 
 export const App: FunctionComponent = () => {
   return (
