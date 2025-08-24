@@ -8,9 +8,7 @@ export const ThemeProvider: FunctionComponent<
   PropsWithChildren<ThemeProviderProps>
 > = ({ children, isDark }) => {
   return (
-    <div
-      className={`${styles.themeProvider} ${isDark ? styles.darkTheme : ""}`}
-    >
+    <div className={`${styles.themeProvider} ${isDark ? "darkTheme" : ""}`}>
       {children}
     </div>
   );

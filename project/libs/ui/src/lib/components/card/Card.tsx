@@ -28,7 +28,7 @@ export const Card: FunctionComponent<CardProps> = ({
   return (
     <article className={`${cardStyles} ${className}`} onClick={onClick}>
       {heading && <h3 className={styles.heading}>{heading}</h3>}
-      {description && <p className={styles.desc}>{description}</p>}
+      <p className={styles.desc}>{description || "-"}</p>
       <div className={styles.content}>{children}</div>
     </article>
   );

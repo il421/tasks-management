@@ -1,7 +1,7 @@
 @import url('https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap');
 
 /* Light theme defaults */
-:root {
+:global(:root) {
   --default-text: #212d3b;
   --main-background: rgba(255, 255, 255, 0.26);
   --card-background: #f4f4f5;
@@ -26,7 +26,7 @@
   --overlay: #FFFFFFBF;
 }
 
-.darkTheme {
+:global(.darkTheme) {
   --default-text: #d0d7e0;
   --main-background: #212d3b;
   --card-background: #1e1e1e;
