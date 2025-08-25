@@ -1,6 +1,7 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
 
+// ⚠️ I am keeping the KEYs in the file, just because it is a test-task.
 const firebaseConfig = {
   apiKey: "AIzaSyABEJ8kHB67giPsHUml4qzrDVy1yRXCpik",
   authDomain: "forsyth-barr-bbf64.firebaseapp.com",
