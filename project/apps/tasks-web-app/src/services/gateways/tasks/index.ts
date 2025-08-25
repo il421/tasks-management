@@ -8,7 +8,6 @@ import {
   deleteDoc,
   query,
   where,
-  orderBy,
   DocumentData,
 } from "firebase/firestore";
 import { db } from "../../data-access/firestore";
@@ -19,25 +18,35 @@ const TASKS_COLLECTION = "tasks";
 
 export class TasksGateway implements ITasksGateway {
   public search = async (args?: TaskArgs): Promise<TaskRdo[]> => {
-    let q = query(collection(db, TASKS_COLLECTION)) as any;
+    let q: any = collection(db, TASKS_COLLECTION);
 
+    const filters: any[] = [];
     if (args?.status?.length) {
-      q = query(q, where("status", "in", args.status));
+      if (args.status.length === 1) {
+        filters.push(where("status", "==", args.status[0]));
+      } else {
+        filters.push(where("status", "in", args.status));
+      }
     }
 
     if (args?.priority?.length) {
-      q = query(q, where("priority", "in", args.priority));
+      if (args.priority.length === 1) {
+        filters.push(where("priority", "==", args.priority[0]));
+      } else {
+        filters.push(where("priority", "in", args.priority));
+      }
     }
 
     if (args?.dueDate) {
-      q = query(q, where("dueDate", "==", args.dueDate));
+      filters.push(where("dueDate", "==", args.dueDate));
     }
 
-    // 🔥 Add sorting by dueDate on Firestore side
-    q = query(q, orderBy("dueDate", "asc"));
+    if (filters.length > 0) {
+      q = query(q, ...filters);
+    }
 
     const snapshot = await getDocs(q);
-    return snapshot.docs.map((doc) => this.mapDocToRdo(doc));
+    return snapshot.docs.map(this.mapDocToRdo);
   };
 
   public get = async (id: string): Promise<TaskRdo> => {
