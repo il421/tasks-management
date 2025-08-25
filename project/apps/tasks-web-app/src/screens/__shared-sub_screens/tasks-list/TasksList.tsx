@@ -16,7 +16,7 @@ export const TasksList: FunctionComponent<TasksListProps> = ({ filter }) => {
   const { unassigned, completed, assigned } = useGroupTasksList(data);
 
   if (isLoading) return <Loader title="Getting your tasks" />;
-  if (error) return <Notification type="danger" message={error?.message} />;
+  if (error) return <Notification type="danger" message={"sss"} />;
   if (!isLoading && !error && !data.length)
     return <NoDataTile text="You do not have tasks" />;
 

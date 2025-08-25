@@ -1,4 +1,4 @@
 .notification {
   cursor: pointer;
-  max-width: 250px;
+  align-self: flex-start;
 }

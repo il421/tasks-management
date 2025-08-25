@@ -5,8 +5,9 @@
   "scripts": {
     "start": "vite",
     "build": "vite build",
+    "test": "vitest",
     "build-preview": "npm run build & vite preview",
-    "deply": "firebase deploy --only hosting"
+    "deply": "vitest & vite build & firebase deploy --only hosting"
   },
   "dependencies": {
     "@fortawesome/fontawesome-svg-core": "^7.0.0",
