@@ -1,19 +1,46 @@
 .filter {
-  flex-grow: 1;
   display:grid;
-  grid-template-columns: 200px 1fr;
+  grid-template-columns: 1fr;
   column-gap: 16px;
 }
 
 .fields {
-  border-right: 1px solid var(--button-primary-light);
+  display: flex;
+  flex-direction: row;
+  align-items: start;
+  justify-content: center;
+  border-bottom: 1px solid var(--button-primary-light);
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  gap: 24px;
+}
+
+.dateFilterWrapper {
+  height: 100%;
   display: flex;
   flex-direction: column;
-  align-items: start;
-  gap: 24px;
-  padding-right: 16px;
+  justify-content: space-between;
 }
 
 .reset {
-  width: 100%;
+  width: fit-content;
+}
+
+@media (min-width: 880px) {
+  .filter {
+    grid-template-columns: 200px 1fr;
+    flex-grow: 1;
+  }
+
+  .fields {
+    flex-direction: column;
+    border-bottom: none;
+    border-right: 1px solid var(--button-primary-light);
+    padding-right: 16px;
+  }
+
+  .dateFilterWrapper {
+    justify-content: flex-start;
+    gap: 8px;
+  }
 }

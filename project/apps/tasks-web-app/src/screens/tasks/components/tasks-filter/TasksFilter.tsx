@@ -7,7 +7,7 @@ import {
 import { FormContextProvider } from "@project/form-api";
 import { DatePickerField } from "../../../../ui-components/form-fields";
 import styles from "./tasks-filter.module.css";
-import { CheckboxGroupField } from "../../../../ui-components/form-fields/CheckboxGroupField";
+import { CheckboxGroupField } from "../../../../ui-components/form-fields";
 import { ResetFilterButton } from "./ResetFilterButton";
 
 interface TasksFilterProps {
@@ -25,8 +25,6 @@ export const TasksFilter: FunctionComponent<TasksFilterProps> = ({
         {(state) => (
           <>
             <div className={styles.fields}>
-              <DatePickerField name="dueDate" label="Due date" />
-
               <CheckboxGroupField
                 name="priority"
                 label="Priority"
@@ -38,7 +36,11 @@ export const TasksFilter: FunctionComponent<TasksFilterProps> = ({
                 label="Status"
                 options={Object.values(TaskStatus)}
               />
-              <ResetFilterButton />
+
+              <div className={styles.dateFilterWrapper}>
+                <DatePickerField name="dueDate" label="Due date" />
+                <ResetFilterButton />
+              </div>
             </div>
             {children(state.values)}
           </>
