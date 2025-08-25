@@ -1,64 +1,108 @@
-# Project - Tasks management
-Hosting URL: https://forsyth-barr-bbf64.web.app
+# Project - Tasks Management
 
-## Technologies stack
-- `NX.js` - monorepo, dependencies managements/caching, build scripts
-- `React.js` - core library 
-- `React-query` - data fetching/mutation and caching
-- `React-router`-dom - routing
-- `CSS Modules` - styling
-- `animate.css` - CSS animation
-- `Joi` - validator
-- `luxon` - date/time utils
-- `Zustand` - global state management
-- `Vite` - React build tool
-- `Vitest` - unit testing
-- `Storybook` - visualize UI components library
-- `Firebase/Firestore` - API and deployment
+**Hosting URL:** [Visit the App](https://forsyth-barr-bbf64.web.app)
 
-## Project structure
-1. apps/
-- tasks-web-app
-- asks-web-app-e2e
+---
 
-2. libs/
-- UI (small custom React UI library)
-- FORM-API (light pure react forms state management library)
+## Technologies Stack
 
-## Architecture patterns
-1. Monorepo with Shared Libraries. Allows to share UI library and Form API across new projects/apps in the monorepo.
-2. Clean Front-End Architecture. 
- - UI Layer (React components), 
- - State/Domain Layer (API and React Query). 
- - Services Layer (API, models, providers, utils)
-3. MVVM (Model–View–ViewModel) in Front-End. Separated UI logic (View) from state/logic (ViewModel) and data (Model).
-4. Component-Driven Architecture (Design System + Atomic Design). Broke UI into reusable, composable components.
+- **NX.js** — Monorepo management, dependencies management/caching, build scripts
+- **React.js** — Core library
+- **React Query** — Data fetching/mutation and caching
+- **React Router DOM** — Routing
+- **CSS Modules** — Styling
+- **Animate.css** — CSS animations
+- **Joi** — Validation
+- **Luxon** — Date/time utilities
+- **Zustand** — Global state management
+- **Vite** — Build tool for React
+- **Vitest** — Unit testing
+- **Playwright** — E2e testing
+- **Storybook** — UI components visualization
+- **Firebase/Firestore** — API and deployment
 
-## Pre-requirements
-1. Node.JS (LTE);
-2. NX.JS (LTE)
+---
+
+## Project Structure
+
+### Applications
+- `apps/tasks-web-app`
+- `apps/tasks-web-app-e2e`
+
+### Libraries
+- `libs/ui` — Custom React UI library
+- `libs/form-api` — Light React forms state management library
+
+---
+
+## Architecture Patterns
+
+1. **Monorepo with Shared Libraries**
+  - Enables sharing of the UI library and Form API across projects/apps within the monorepo.
+
+2. **Clean Front-End Architecture**
+  - **UI Layer**: React components
+  - **State/Domain Layer**: API and React Query
+  - **Services Layer**: API, models, providers, utilities
+
+3. **MVVM (Model–View–ViewModel) in Front-End**
+  - Separates UI logic (View) from state/logic (ViewModel) and data (Model).
+
+4. **Component-Driven Architecture**
+  - Uses Design System and Atomic Design principles to break the UI into reusable, composable components.
+
+---
+
+## Pre-requisites
+
+- **Node.js** — Latest LTS version
+- **NX.js** — Latest LTS version
+
+---
 
 ## Initialization
-1. `npm install -g nx`
-2. `cd project & npm install`
 
-## Available scripts
-### UI library (@project/ui)
-1. `nx run @project/ui:storybook` - run UI lib storybook
-2. `nx run @project/ui:ui-build` - run the lib build
+1. Install NX globally:
+   ```bash
+   npm install -g nx
 
-### FORM API library (@project/form-api)
-1. `nx run @project/form-api:form-api-build` - run the lib build
+2. Navigate to the project directory and install dependencies
+   ```bash
+   cd project && npm install
 
+## Available Scripts
+### UI Library (@project/ui)
+1. Run Storybook
+   ``` bash
+   nx run @project/ui:storybook
 
-### TASKS WEB APP (@project/tasks-web-app)
-1. `nx run @project/tasks-web-app:start` - start dev server
-2. `nx run @project/tasks-web-app:build` - run build
-3. `nx run @project/tasks-web-app:build-preview` - run build and start the build server
-4. `nx run @project/tasks-web-app:deply` - deploy the app to Firebase HOST
+2. Build the UI Library
+   ``` bash
+   nx run @project/ui:ui-build
 
-## Not completed of could be done better
+### Form API Library (@project/form-api)
+1. Build the Form API Library
+   ``` bash
+   nx run @project/form-api:form-api-build
 
+2. Build the Form API Library
+   ``` bash
+   nx run @project/form-api:form-api-build
 
+### Tasks Web App (@project/tasks-web-app)
+1. Start Development Server
+   ``` bash
+   nx run @project/tasks-web-app:start
 
+2. Build the Application
+   ``` bash
+   nx run @project/tasks-web-app:build
 
+3. Build and Start Preview Server
+   ``` bash
+   nx run @project/tasks-web-app:build-preview
+
+4. Deploy to Firebase Hosting
+   ``` bash
+   nx run @project/tasks-web-app:deploy
+   
