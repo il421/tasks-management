@@ -1,6 +1,5 @@
 import { Button } from "@project/ui";
 import { FunctionComponent } from "react";
-import styles from "./tasks-filter.module.css";
 import { useFormContext } from "@project/form-api";
 
 export const ResetFilterButton: FunctionComponent = () => {
@@ -10,7 +9,7 @@ export const ResetFilterButton: FunctionComponent = () => {
   } = useFormContext();
 
   return (
-    <Button className={styles.reset} disabled={!state.dirty} onClick={reset}>
+    <Button disabled={!state.dirty} onClick={reset}>
       RESET
     </Button>
   );
