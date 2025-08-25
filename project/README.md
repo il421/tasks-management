@@ -51,6 +51,12 @@
 4. **Component-Driven Architecture**
   - Uses Design System and Atomic Design principles to break the UI into reusable, composable components.
 
+⚠️ Why I don’t need microfrontends for this app
+
+- Microfrontends are valuable when many independent teams work on large, domain-separated apps. 
+- With NX we already achieve modularity and reuse through shared libraries, while keeping deployments and testing simple. 
+This makes the app faster, easier to maintain, 
+and still future-proof if it ever grows.
 ---
 
 ## Pre-requisites
