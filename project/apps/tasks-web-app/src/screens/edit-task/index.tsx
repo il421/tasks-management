@@ -36,7 +36,7 @@ export const EditTaskScreen: FunctionComponent = () => {
     };
   }, [task]);
 
-  if (isLoading) return <Loader title="Getting task data" />;
+  if (isLoading) return <Loader title="Getting tasks" />;
   if (taskError)
     return <Notification type="danger" message={taskError?.message} />;
 
