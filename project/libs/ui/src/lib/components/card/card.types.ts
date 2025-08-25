@@ -1,9 +1,8 @@
-import { PropsWithChildren } from "react";
+import { HTMLAttributes } from "react";
 
-export interface CardProps extends PropsWithChildren {
+export interface CardProps extends HTMLAttributes<HTMLElement> {
   heading?: string;
   description?: string;
-  className?: string;
   variant?: "info" | "success" | "warning" | "danger";
   onClick?: () => void;
 }

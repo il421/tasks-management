@@ -13,6 +13,8 @@ export const TaskDeleteButton: FunctionComponent<TaskDeleteButtonProps> = ({
 }) => {
   return (
     <FontAwesomeIcon
+      data-testid="delete-task-button"
+      role="button"
       icon={faClose}
       className={`${styles.closeButton} ${priorityClassName}`}
       onClick={onClick}

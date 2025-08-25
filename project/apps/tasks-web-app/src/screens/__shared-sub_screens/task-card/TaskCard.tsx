@@ -28,6 +28,7 @@ export const TaskCard: FunctionComponent<TaskCardProps> = ({ task }) => {
     isUnassigned,
     isInProgress,
     isCompleted,
+    status,
     priorityCardVariant,
   } = task;
 
@@ -43,6 +44,7 @@ export const TaskCard: FunctionComponent<TaskCardProps> = ({ task }) => {
 
   return (
     <Card
+      data-testid={status}
       heading={title}
       description={description}
       variant={priorityCardVariant}
