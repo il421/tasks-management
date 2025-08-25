@@ -4,7 +4,7 @@ info:
   description: API for managing tasks in a productivity application.
   version: 1.0.0
 servers:
-  - url: http://localhost:5001/api
+  - url: http://localhost:5000/api
     description: Local development server
 
 paths:
