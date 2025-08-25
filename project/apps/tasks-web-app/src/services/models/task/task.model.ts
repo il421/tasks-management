@@ -1,5 +1,6 @@
 import { TaskDto, TaskPriority, TaskRdo, TaskStatus } from "../../gateways";
 import { DateTime } from "luxon";
+import { DATE_TIME_FORMATS } from "../../date-time/date-time.constants";
 
 export class TaskModel {
   constructor(public dto: TaskRdo) {}
@@ -24,15 +25,21 @@ export class TaskModel {
   }
 
   get dueDate() {
-    return new Date(this.dto.dueDate).toDateString();
+    return DateTime.fromISO(this.dto.dueDate).toFormat(
+      DATE_TIME_FORMATS.DEFAULT
+    );
   }
 
   get createdAt() {
-    return new Date(this.dto.createdAt).toDateString();
+    return DateTime.fromISO(this.dto.createdAt).toFormat(
+      DATE_TIME_FORMATS.DEFAULT
+    );
   }
 
   get updatedAt() {
-    return new Date(this.dto.updatedAt).toDateString();
+    return DateTime.fromISO(this.dto.updatedAt).toFormat(
+      DATE_TIME_FORMATS.DEFAULT
+    );
   }
 
   get status() {

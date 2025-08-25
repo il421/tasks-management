@@ -16,6 +16,7 @@
   border-radius: 4px;
   padding: 8px;
   font-size: 14px;
+  font-family: 'Lato', sans-serif;
   line-height: 18px;
   color: var(--default-text);
   background:var(--main-background);

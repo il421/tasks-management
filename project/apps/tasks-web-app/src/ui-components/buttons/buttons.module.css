@@ -1,0 +1,9 @@
+.actionButton {
+
+}
+
+@media (max-width: 1085px) {
+  .actionButton span {
+    display: none;
+  }
+}

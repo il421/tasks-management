@@ -21,7 +21,7 @@ export const CreateTaskScreen: FunctionComponent = () => {
       createdAt: DateTime.now().toISODate(),
       updatedAt: DateTime.now().toISODate(),
     });
-    navigate(-1);
+    navigate("../tasks");
   };
 
   return (

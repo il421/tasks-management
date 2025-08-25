@@ -46,6 +46,9 @@ export const TaskForm: FunctionComponent<TaskFormProps> = ({
     >
       {() => (
         <form className={styles.form}>
+          <TextField name="title" label="Title" required />
+
+          <DatePickerField name="dueDate" label="due date" required />
           <CheckboxGroupField
             name="priority"
             label="priority"
@@ -53,8 +56,6 @@ export const TaskForm: FunctionComponent<TaskFormProps> = ({
             required
             options={Object.values(TaskPriority)}
           />
-          <DatePickerField name="dueDate" label="due date" required />
-          <TextField name="title" label="Title" required />
           <TextareaField
             name="description"
             label="Description"
