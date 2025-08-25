@@ -6,3 +6,4 @@ export * from "./text-field";
 export * from "./card";
 export * from "./date-picker";
 export * from "./spinner";
+export * from "./message-bar";

@@ -1,6 +1,6 @@
 import { FunctionComponent } from "react";
 import styles from "./notification.module.css";
-import { Card } from "@project/ui";
+import { MessageBar } from "@project/ui";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faCheck, faWarning } from "@fortawesome/free-solid-svg-icons";
 
@@ -15,17 +15,16 @@ export const Notification: FunctionComponent<NotificationProps> = ({
   message,
   onClick,
 }) => {
-  const className = type === "danger" ? styles.error : styles.success;
   const icon = type === "danger" ? faWarning : faCheck;
 
   return (
-    <Card
-      variant={type}
+    <MessageBar
+      valiant={type}
       children={
-        <div className={className}>
+        <>
           <FontAwesomeIcon icon={icon} />
           <span>{message}</span>
-        </div>
+        </>
       }
       className={styles.notification}
       onClick={onClick}
