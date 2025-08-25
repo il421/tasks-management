@@ -24,6 +24,6 @@
   },
   "scripts": {
     "storybook": "storybook dev -p 6006",
-    "ui:build": "nx run @project/ui:build"
+    "ui-build": "nx run @project/ui:build"
   }
 }
