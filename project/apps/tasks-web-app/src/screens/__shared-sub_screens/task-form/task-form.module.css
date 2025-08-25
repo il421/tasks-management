@@ -6,7 +6,7 @@
 
 @media (min-width: 575px) {
   .form {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 160px;
   }
 
   .textarea{

@@ -49,18 +49,18 @@ export const TaskForm: FunctionComponent<TaskFormProps> = ({
           <TextField name="title" label="Title" required />
 
           <DatePickerField name="dueDate" label="due date" required />
+          <TextareaField
+            name="description"
+            label="Description"
+            className={styles.textarea}
+            rows={6}
+          />
           <CheckboxGroupField
             name="priority"
             label="priority"
             asRadio
             required
             options={Object.values(TaskPriority)}
-          />
-          <TextareaField
-            name="description"
-            label="Description"
-            className={styles.textarea}
-            rows={6}
           />
 
           <div className={styles.buttonsWrapper}>

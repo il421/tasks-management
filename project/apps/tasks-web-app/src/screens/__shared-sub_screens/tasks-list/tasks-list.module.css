@@ -3,6 +3,13 @@
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 16px;
   align-items: baseline;
+  overflow-y: auto;
+}
+
+@media (max-width: 650px) {
+  .wrapper {
+    display: block;
+  }
 }
 
 

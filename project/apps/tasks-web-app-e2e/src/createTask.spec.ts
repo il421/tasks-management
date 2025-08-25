@@ -7,13 +7,13 @@ test.describe("Create Task", () => {
   });
 
   test("should create a new task", async ({ page }) => {
+    const increment = Math.floor(Math.random() * 1000) + 1;
+    const title = `Finish E2E tests # ${increment}`;
     // Navigate to New Task page
     await page.getByText("NEW TASK").click();
 
     // Fill in the form
-    await page
-      .getByRole("textbox", { name: /title/i })
-      .fill("Finish E2E tests");
+    await page.getByRole("textbox", { name: /title/i }).fill(title);
     await page.getByLabel(/due date/i).fill("2025-08-30");
     await page.getByLabel(/medium/i).check();
     await page
@@ -25,7 +25,7 @@ test.describe("Create Task", () => {
 
     // Assert the task appears in the list
     await expect(
-      page.getByRole("heading", { name: "Finish E2E tests" }).first()
+      page.getByRole("heading", { name: title }).first()
     ).toBeVisible();
   });
 

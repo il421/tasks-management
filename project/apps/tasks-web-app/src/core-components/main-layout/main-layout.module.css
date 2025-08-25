@@ -6,7 +6,6 @@
   padding: 0px 16px 16px;
 
   background: var(--main-background);
-  overflow-y: auto;
 }
 
 .wrapper {
