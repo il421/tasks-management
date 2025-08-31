@@ -10,7 +10,8 @@
     "module": "esnext",
     "moduleResolution": "node",
     "forceConsistentCasingInFileNames": true,
-    "types": ["node"]
+    "types": ["node"],
+    "lib": ["DOM"]
   },
   "include": ["src/**/*.ts", "src/**/*.tsx","src/**/*.d.ts"],
   "references": [],

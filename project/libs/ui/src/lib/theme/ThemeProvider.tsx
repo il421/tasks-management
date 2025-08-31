@@ -1,4 +1,4 @@
-import { FunctionComponent, PropsWithChildren } from "react";
+import { FunctionComponent, PropsWithChildren, useEffect } from "react";
 
 interface ThemeProviderProps {
   isDark?: boolean;
@@ -6,9 +6,11 @@ interface ThemeProviderProps {
 export const ThemeProvider: FunctionComponent<
   PropsWithChildren<ThemeProviderProps>
 > = ({ children, isDark }) => {
-  return (
-    <div className={`themeProvider ${isDark ? "darkTheme" : ""}`}>
-      {children}
-    </div>
-  );
+  useEffect(() => {
+    document.documentElement.style.setProperty(
+      "color-scheme",
+      isDark ? "dark" : "light"
+    );
+  }, [isDark]);
+  return <div className="themeProvider">{children}</div>;
 };

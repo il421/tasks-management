@@ -1,52 +1,28 @@
 /* Light theme defaults */
 :root {
-  --default-text: #212d3b;
-  --main-background: rgba(255, 255, 255, 0.26);
-  --card-background: #f4f4f5;
-  --header-background: #212d3b;
-  --button-primary: #037cc0;
-  --button-primary-text-color: #fff;
-  --button-primary-light: #1da5ee;
-  --button-secondary: #f4f4f5;
-  --toast-success-background: #d4edda;
-  --toast-success-text: #155724;
-  --toast-error-background: #f8d7da;
-  --toast-error-text: #721c24;
-  --disabled: #b1afad;
-  --dark-mode-icon: #d4caa3;
-  --light-mode-icon: #e5e546;
-  --card-success: #e6f4ea;
-  --card-warning: #fff4e5;
-  --card-danger: #fdecea;
-  --card-success-border: #6bbf8e;
-  --card-warning-border: #e0a64b;
-  --card-danger-border: #d46a6a;
-  --overlay: #FFFFFFBF;
-}
-
-.darkTheme {
-  --default-text: #d0d7e0;
-  --main-background: #212d3b;
-  --card-background: #1e1e1e;
-  --header-background: #212d3b;
-  --button-primary: #0393c0;
-  --button-primary-text-color: #fff;
-  --button-primary-light: #1da5ee;
-  --button-secondary: #75797c;
-  --toast-success-background: #155724;
-  --toast-success-text: #d4edda;
-  --toast-error-background: #721c24;
-  --toast-error-text: #f8d7da;
-  --disabled: #b1afad;
-  --dark-mode-icon: #d4caa3;
-  --light-mode-icon: #e5e546;
-  --card-success: #1f3a29;
-  --card-warning: #3a2f1f;
-  --card-danger: #3a1f1f;
-  --card-success-border: #4caf7a;
-  --card-warning-border: #d38b3a;
-  --card-danger-border: #c25555;
-  --overlay: #FFFFFFBF;
+  color-scheme: light dark;
+  --default-text: light-dark(#212d3b, #d0d7e0);
+  --main-background: light-dark(rgba(255, 255, 255, 0.26), #212d3b);
+  --card-background: light-dark(#f4f4f5, #1e1e1e);
+  --header-background: light-dark(#212d3b, #212d3b);
+  --button-primary: light-dark(#037cc0, #0393c0);
+  --button-primary-text-color: light-dark(#fff, #fff);
+  --button-primary-light: light-dark(#1da5ee, #1da5ee);
+  --button-secondary: light-dark(#f4f4f5, #75797c);
+  --toast-success-background: light-dark(#d4edda, #155724);
+  --toast-success-text: light-dark(#155724, #d4edda);
+  --toast-error-background: light-dark(#f8d7da, #721c24);
+  --toast-error-text: light-dark(#721c24, #f8d7da);
+  --disabled: light-dark(#b1afad, #b1afad);
+  --dark-mode-icon: light-dark(#d4caa3, #d4caa3);
+  --light-mode-icon: light-dark(#e5e546, #e5e546);
+  --card-success: light-dark(#e6f4ea, #1f3a29);
+  --card-warning: light-dark(#fff4e5, #3a2f1f);
+  --card-danger: light-dark(#fdecea, #3a1f1f);
+  --card-success-border: light-dark(#6bbf8e, #4caf7a);
+  --card-warning-border: light-dark(#e0a64b, #d38b3a);
+  --card-danger-border: light-dark(#d46a6a, #c25555);
+  --overlay: light-dark(#ffffffbf, #ffffffbf);
 }
 
 .themeProvider {
