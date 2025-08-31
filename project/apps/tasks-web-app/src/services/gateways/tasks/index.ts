@@ -38,7 +38,7 @@ export class TasksGateway implements ITasksGateway {
     }
 
     if (args?.dueDate) {
-      filters.push(where("dueDate", "==", args.dueDate));
+      filters.push(where("dueDate", "<=", args.dueDate));
     }
 
     if (filters.length > 0) {
